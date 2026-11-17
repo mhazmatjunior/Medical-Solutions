@@ -12,16 +12,21 @@ import {
   Globe2,
   Box,
   Layers,
-  MapPin
+  MapPin,
+  Anchor,
+  Compass,
+  Calculator,
+  Container,
+  Cpu
 } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
-import { logisticsServices } from '../data/servicesData';
+import { logisticsServices, popularRoutes } from '../data/servicesData';
 
 export default function Logistics({ onOpenQuote }) {
   const [calcTransport, setCalcTransport] = useState('ocean');
   const [cargoType, setCargoType] = useState('fcl');
   const [calcWeight, setCalcWeight] = useState('container');
-  const [estimatedTransit, setEstimatedTransit] = useState('14 - 24 Days Maritime');
+  const [estimatedTransit, setEstimatedTransit] = useState('14 - 24 Days Maritime Vessel');
 
   return (
     <div className="space-y-12 sm:space-y-16 pb-16">
@@ -35,15 +40,15 @@ export default function Logistics({ onOpenQuote }) {
           <div className="max-w-3xl space-y-4 sm:space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-500/20 text-primary-300 text-xs font-bold tracking-widest uppercase border border-primary-500/30">
               <Truck className="w-3.5 h-3.5" />
-              <span>AFRA NATIONAL LOGISTICS DIVISION</span>
+              <span>AFRA NATIONAL LOGISTICS SOLUTIONS</span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-              Comprehensive Logistics & Global Supply Chain Solutions
+              Integrated Freight Forwarding & Global Supply Chain Infrastructure
             </h1>
 
             <p className="text-xs sm:text-base lg:text-lg text-slate-300 leading-relaxed font-normal">
-              A full-spectrum logistics solution provider: from maritime containerized Ocean Freight and express Air Cargo to border Customs Clearance, domestic Road Haulage, and scalable modern Warehousing.
+              A comprehensive logistics enterprise providing end-to-end maritime container shipping, scheduled international air cargo, licensed customs brokerage, nationwide road haulage, and high-capacity contract warehousing.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row gap-2.5 sm:gap-4">
@@ -51,26 +56,26 @@ export default function Logistics({ onOpenQuote }) {
                 onClick={() => onOpenQuote('Comprehensive Logistics')}
                 className="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-xs sm:text-sm bg-primary-600 hover:bg-primary-500 active:bg-primary-700 transition-colors shadow-lg shadow-primary-600/30 flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Request Freight & Logistics Quote</span>
+                <span>Request Freight Rate Quote</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <a
                 href="#services-breakdown"
                 className="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-xs sm:text-sm bg-white/10 hover:bg-white/15 text-white border border-white/20 transition-colors text-center"
               >
-                Explore 5 Core Service Lines
+                Explore 6 Core Service Lines
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5 CORE LOGISTICS SERVICES */}
+      {/* 6 CORE LOGISTICS SERVICES */}
       <section id="services-breakdown" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Global Transport Network"
-          title="Integrated Logistics Capabilities"
-          description="Five dedicated operational branches engineered to move commercial cargo safely, optimize tariffs, and deliver on schedule."
+          title="Multimodal Logistics Capabilities"
+          description="Six dedicated operational branches engineered to move commercial cargo safely, optimize customs duties, and deliver with total milestone visibility."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -86,12 +91,12 @@ export default function Logistics({ onOpenQuote }) {
                     alt={service.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent"></div>
                   <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-slate-900 backdrop-blur-md shadow-xs">
                     {service.badge}
                   </span>
                   <div className="absolute bottom-3 left-4 text-white">
-                    <span className="text-xs text-primary-300 font-semibold block uppercase tracking-wider">
+                    <span className="text-xs text-sky-400 font-semibold block uppercase tracking-wider">
                       {service.category}
                     </span>
                     <h3 className="text-lg font-bold">
@@ -112,7 +117,7 @@ export default function Logistics({ onOpenQuote }) {
                     <ul className="space-y-1.5 text-xs text-slate-600">
                       {service.features.map((feat, fIdx) => (
                         <li key={fIdx} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-primary-500 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-primary-600 shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -123,7 +128,7 @@ export default function Logistics({ onOpenQuote }) {
 
               <div className="p-6 pt-0">
                 <button
-                  onClick={() => onOpenQuote(`Logistics: ${service.title}`)}
+                  onClick={() => onOpenQuote(service.title)}
                   className="w-full py-2.5 rounded-xl text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-100/80 border border-primary-200/60 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <span>Request Route & Rate Specs</span>
@@ -132,53 +137,20 @@ export default function Logistics({ onOpenQuote }) {
               </div>
             </div>
           ))}
-
-          {/* 6th Card: Customs & Brokerage Guarantee */}
-          <div className="bg-gradient-to-br from-primary-900 to-navy-950 rounded-2xl p-6 sm:p-7 text-white flex flex-col justify-between border border-primary-800 shadow-soft">
-            <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-primary-300">
-                <FileCheck className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-bold tracking-tight">Licensed In-House Customs Brokerage</h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Our licensed customs team operates across primary sea, air, and border customs gates, accelerating cargo release and ensuring absolute regulatory compliance.
-              </p>
-              <div className="space-y-1.5 text-xs text-primary-200 pt-2">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Pre-clearance documentation filing</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Customs duty & tariff optimization</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Elimination of port demurrage costs</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-6">
-              <button
-                onClick={() => onOpenQuote('Logistics: Customs Clearance')}
-                className="w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider bg-white text-navy-950 hover:bg-slate-100 transition-colors shadow-sm text-center cursor-pointer"
-              >
-                Consult With Customs Broker
-              </button>
-            </div>
-          </div>
         </div>
       </section>
 
       {/* INTERACTIVE FREIGHT & TRANSIT ESTIMATOR */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="estimator" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             {/* Form Left */}
             <div className="lg:col-span-7 space-y-6">
               <div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-600 uppercase tracking-wider mb-1">
+                  <Calculator className="w-3.5 h-3.5" /> Route Planner
+                </div>
                 <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
                   Freight Transit & Route Estimator
                 </h3>
@@ -216,9 +188,9 @@ export default function Logistics({ onOpenQuote }) {
                     className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500"
                   >
                     <option value="fcl">Standard Commercial Goods & Dry Cargo</option>
-                    <option value="consumer">Consumer Packaged Goods & Retail Stock</option>
+                    <option value="consumer">Consumer Packaged Goods (FMCG) & Retail Stock</option>
                     <option value="machinery">Heavy Industrial Machinery & Equipment</option>
-                    <option value="pharma">Pharmaceutical & Healthcare Products</option>
+                    <option value="project">Oversized / Project Cargo Components</option>
                   </select>
                 </div>
 
@@ -237,7 +209,7 @@ export default function Logistics({ onOpenQuote }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">Customs Brokerage</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">Customs Brokerage Protocol</label>
                   <input
                     type="text"
                     disabled
@@ -248,69 +220,102 @@ export default function Logistics({ onOpenQuote }) {
               </div>
             </div>
 
-            {/* Preview Card Right */}
-            <div className="lg:col-span-5 bg-navy-950 text-white rounded-2xl p-6 sm:p-7 border border-navy-800 space-y-4">
-              <div className="flex items-center justify-between border-b border-navy-800 pb-3">
-                <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Projected Logistics SLA</span>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-500/20 text-primary-300 border border-primary-500/30">
-                  Confirmed SLA
+            {/* Output Right Card */}
+            <div className="lg:col-span-5 bg-gradient-to-br from-primary-900 to-navy-950 text-white rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+              <div className="flex items-center justify-between border-b border-primary-800/80 pb-4">
+                <span className="text-xs font-semibold text-primary-300 uppercase tracking-wider">
+                  Estimated Transit Profile
+                </span>
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-primary-600/50 text-white border border-primary-500/40">
+                  Standard SLA
                 </span>
               </div>
 
-              <div className="space-y-2.5">
-                <div className="flex justify-between items-center text-xs sm:text-sm">
-                  <span className="text-slate-400">Estimated Transit Schedule:</span>
-                  <span className="text-base sm:text-lg font-bold text-white">{estimatedTransit}</span>
+              <div className="space-y-1">
+                <div className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                  {estimatedTransit.split(' ')[0]} {estimatedTransit.split(' ')[1]} {estimatedTransit.split(' ')[2]}
                 </div>
-                <div className="flex justify-between items-center text-xs sm:text-sm">
-                  <span className="text-slate-400">Cargo Management:</span>
-                  <span className="font-semibold text-primary-300 capitalize">
-                    {cargoType === 'fcl' ? 'General Commercial' : cargoType === 'consumer' ? 'Packaged Retail' : cargoType === 'machinery' ? 'Heavy Machinery' : 'Healthcare Supply'}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center text-xs sm:text-sm">
-                  <span className="text-slate-400">Tracking & Telematics:</span>
-                  <span className="font-semibold text-white">Full Vessel / GPS Satellite Sync</span>
-                </div>
-                <div className="flex justify-between items-center text-xs sm:text-sm">
-                  <span className="text-slate-400">Customs Channel:</span>
-                  <span className="font-semibold text-emerald-400">Fast-Track Green Channel</span>
+                <div className="text-xs text-primary-200">
+                  {estimatedTransit.split(' ').slice(3).join(' ') || 'Estimated Corridor Door-to-Door'}
                 </div>
               </div>
 
-              <div className="pt-2">
-                <button
-                  onClick={() => onOpenQuote(`Logistics Quote: ${calcTransport.toUpperCase()} Freight (${cargoType})`)}
-                  className="w-full py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm text-white bg-primary-600 hover:bg-primary-500 active:bg-primary-700 transition-colors shadow-md text-center block cursor-pointer"
-                >
-                  Book Commercial Route Review
-                </button>
+              <div className="space-y-2.5 border-t border-primary-800/80 pt-4 text-xs text-slate-200">
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-400">Documentation Support:</span>
+                  <span className="font-semibold text-white">Full HS Code Pre-Clearance</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-400">Cargo Telematics:</span>
+                  <span className="font-semibold text-white">24/7 Milestone & GPS Tracking</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-400">Demurrage Mitigation:</span>
+                  <span className="font-semibold text-white">Guaranteed Port Staging SLA</span>
+                </div>
               </div>
+
+              <button
+                onClick={() => onOpenQuote(`${calcTransport.toUpperCase()} (${estimatedTransit})`)}
+                className="w-full py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider bg-white text-navy-950 hover:bg-slate-100 active:bg-slate-200 transition-all shadow-md text-center cursor-pointer"
+              >
+                Inquire For This Route
+              </button>
             </div>
 
           </div>
         </div>
       </section>
 
-      {/* WAREHOUSING & STORAGE CAPABILITIES */}
+      {/* WAREHOUSING INFRASTRUCTURE CALLOUT */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-r from-slate-900 to-navy-950 text-white rounded-3xl p-8 sm:p-12 border border-slate-800">
-          <div className="max-w-3xl space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-primary-500/20 text-primary-400 flex items-center justify-center">
-              <Warehouse className="w-5 h-5" />
+        <div className="bg-slate-900 rounded-3xl overflow-hidden border border-slate-800 text-white">
+          <div className="grid grid-cols-1 lg:grid-cols-2">
+            
+            <div className="p-8 sm:p-12 lg:p-14 space-y-6 flex flex-col justify-center">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 text-sky-400 text-xs font-bold tracking-widest uppercase border border-sky-500/30 w-fit">
+                <Warehouse className="w-3.5 h-3.5" />
+                <span>CONTRACT WAREHOUSING INFRASTRUCTURE</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                120,000+ m² of Scalable High-Bay Storage & Cross-Docking
+              </h2>
+
+              <p className="text-xs sm:text-base text-slate-300 leading-relaxed font-normal">
+                Our warehousing hubs provide modern pallet racking, automated Warehouse Management System (WMS) barcode integration, 24/7 CCTV surveillance, and flexible contract space tailored to high-volume commercial goods.
+              </p>
+
+              <div className="grid grid-cols-2 gap-4 pt-2">
+                <div className="border-l-2 border-primary-500 pl-3">
+                  <div className="text-xl sm:text-2xl font-bold text-white">120K+ m²</div>
+                  <div className="text-xs text-slate-400">Total storage capacity</div>
+                </div>
+                <div className="border-l-2 border-primary-500 pl-3">
+                  <div className="text-xl sm:text-2xl font-bold text-white">Real-Time</div>
+                  <div className="text-xs text-slate-400">WMS Inventory Visibility</div>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  onClick={() => onOpenQuote('Warehousing & Storage')}
+                  className="px-6 py-3 rounded-xl font-bold text-xs sm:text-sm bg-primary-600 hover:bg-primary-500 text-white transition-colors shadow-md cursor-pointer"
+                >
+                  Request Warehousing Rate Card
+                </button>
+              </div>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-bold">
-              120,000+ Sq. Meters of Strategic Warehousing & Distribution Hubs
-            </h3>
-            <p className="text-slate-300 text-xs sm:text-sm sm:text-base leading-relaxed">
-              Our modern warehousing hubs feature heavy-duty racking, dedicated cross-docking loading bays, electronic inventory WMS integration, and 24/7 security. We provide commercial storage buffers for manufacturers, importers, and regional distributors.
-            </p>
-            <div className="pt-2 flex flex-wrap gap-4 text-xs font-semibold text-slate-300">
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-primary-400" /> High-bay pallet racking</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-primary-400" /> Real-time WMS inventory portal</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-primary-400" /> Order pick, pack & labeling</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-primary-400" /> 24/7 fire suppression & surveillance</span>
+
+            <div className="relative min-h-[300px] lg:min-h-full">
+              <img
+                src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80"
+                alt="Modern Warehouse Facility"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-transparent to-transparent hidden lg:block"></div>
             </div>
+
           </div>
         </div>
       </section>

@@ -1,14 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import QuoteModal from './components/QuoteModal';
 import SearchModal from './components/SearchModal';
 import Home from './pages/Home';
 import Logistics from './pages/Logistics';
-import Health from './pages/Health';
-import Manpower from './pages/Manpower';
-import Rental from './pages/Rental';
 import Contact from './pages/Contact';
 
 function ScrollToTop() {
@@ -23,18 +20,11 @@ function ScrollToTop() {
 
 export default function App() {
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
-  const [quoteDepartment, setQuoteDepartment] = useState('Logistics');
+  const [quoteDepartment, setQuoteDepartment] = useState('Ocean Freight');
   const [searchModalOpen, setSearchModalOpen] = useState(false);
 
-  const handleOpenQuote = (dept = 'Logistics') => {
-    // If dept contains a colon or description, normalize to the category
-    let cleanedDept = dept;
-    if (dept.toLowerCase().includes('logistics')) cleanedDept = 'Logistics';
-    else if (dept.toLowerCase().includes('pharmacy') || dept.toLowerCase().includes('health') || dept.toLowerCase().includes('supply') || dept.toLowerCase().includes('procurement')) cleanedDept = 'Pharmacy & Healthcare';
-    else if (dept.toLowerCase().includes('manpower') || dept.toLowerCase().includes('staffing')) cleanedDept = 'Manpower Solutions';
-    else if (dept.toLowerCase().includes('rental') || dept.toLowerCase().includes('fleet')) cleanedDept = 'Rental & Fleet';
-    
-    setQuoteDepartment(cleanedDept);
+  const handleOpenQuote = (dept = 'Ocean Freight') => {
+    setQuoteDepartment(dept);
     setQuoteModalOpen(true);
   };
 
@@ -70,12 +60,16 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home onOpenQuote={handleOpenQuote} />} />
             <Route path="/logistics" element={<Logistics onOpenQuote={handleOpenQuote} />} />
-            <Route path="/pharmacy" element={<Health onOpenQuote={handleOpenQuote} />} />
-            <Route path="/healthcare" element={<Health onOpenQuote={handleOpenQuote} />} />
-            <Route path="/health" element={<Health onOpenQuote={handleOpenQuote} />} />
-            <Route path="/manpower" element={<Manpower onOpenQuote={handleOpenQuote} />} />
-            <Route path="/rental" element={<Rental onOpenQuote={handleOpenQuote} />} />
+            <Route path="/services" element={<Logistics onOpenQuote={handleOpenQuote} />} />
             <Route path="/contact" element={<Contact />} />
+            
+            {/* Redirect legacy medical / manpower / rental URLs to logistics */}
+            <Route path="/pharmacy" element={<Navigate to="/logistics" replace />} />
+            <Route path="/healthcare" element={<Navigate to="/logistics" replace />} />
+            <Route path="/health" element={<Navigate to="/logistics" replace />} />
+            <Route path="/manpower" element={<Navigate to="/logistics" replace />} />
+            <Route path="/rental" element={<Navigate to="/logistics" replace />} />
+
             <Route path="*" element={<Home onOpenQuote={handleOpenQuote} />} />
           </Routes>
         </main>

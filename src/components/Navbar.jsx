@@ -9,28 +9,27 @@ import {
   ChevronDown, 
   ChevronRight, 
   Truck, 
-  Pill,
   Ship,
   Plane,
   FileCheck,
   Warehouse,
   ShieldCheck, 
-  Clock,
-  Home,
-  ArrowRight,
-  PackageCheck
+  Clock, 
+  Home, 
+  ArrowRight, 
+  Globe2,
+  Calculator,
+  Compass
 } from 'lucide-react';
-import { companyDetails, logisticsServices, pharmacyServices } from '../data/servicesData';
+import { companyDetails, logisticsServices } from '../data/servicesData';
 
 export default function Navbar({ onOpenQuote, onOpenSearch }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [logisticsDropdownOpen, setLogisticsDropdownOpen] = useState(false);
-  const [pharmacyDropdownOpen, setPharmacyDropdownOpen] = useState(false);
+  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const logisticsRef = useRef(null);
-  const pharmacyRef = useRef(null);
+  const servicesRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,18 +42,14 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
   // Close menus on route change
   useEffect(() => {
     setMobileMenuOpen(false);
-    setLogisticsDropdownOpen(false);
-    setPharmacyDropdownOpen(false);
+    setServicesDropdownOpen(false);
   }, [location.pathname]);
 
   // Click outside to close dropdowns
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (logisticsRef.current && !logisticsRef.current.contains(e.target)) {
-        setLogisticsDropdownOpen(false);
-      }
-      if (pharmacyRef.current && !pharmacyRef.current.contains(e.target)) {
-        setPharmacyDropdownOpen(false);
+      if (servicesRef.current && !servicesRef.current.contains(e.target)) {
+        setServicesDropdownOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -105,7 +100,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
             <div className="flex items-center gap-6">
               <span className="flex items-center gap-1.5 text-slate-300 font-medium">
                 <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
-                Comprehensive Logistics Network & Certified Pharmacy Healthcare Distribution
+                Global Logistics Network · Licensed Customs Brokerage · Multimodal Infrastructure
               </span>
               <span className="hidden lg:flex items-center gap-1.5 text-slate-400">
                 <Clock className="w-3.5 h-3.5 text-slate-400" />
@@ -144,23 +139,21 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
             <div className="flex items-center shrink-0 z-10">
               <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-primary-700 flex items-center justify-center text-white shadow-xs group-hover:bg-primary-800 transition-colors shrink-0">
-                  <svg className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 2v20M2 12h20"/>
-                  </svg>
+                  <Truck className="w-5 h-5 text-white" />
                 </div>
                 <div className="flex flex-col">
                   <span className="font-display font-extrabold text-sm sm:text-base xl:text-lg tracking-tight text-slate-900 leading-tight">
                     AFRA <span className="text-primary-700">NATIONAL CO.</span>
                   </span>
                   <span className="text-[8px] sm:text-[9px] tracking-wider uppercase font-semibold text-slate-400 leading-none mt-0.5">
-                    Logistics & Pharmacy
+                    Global Logistics Solutions
                   </span>
                 </div>
               </Link>
             </div>
 
             {/* Zone 2: Navigation Links — Mathematically & Absolutely Centered */}
-            <nav className="hidden lg:flex items-center justify-center absolute left-1/2 -translate-x-1/2 h-full gap-3.5 xl:gap-7 text-xs xl:text-[13px]">
+            <nav className="hidden lg:flex items-center justify-center absolute left-1/2 -translate-x-1/2 h-full gap-5 xl:gap-8 text-xs xl:text-[13px]">
               <NavLink 
                 to="/" 
                 end
@@ -186,36 +179,36 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                 WHO WE ARE
               </a>
 
-              {/* LOGISTICS DIVISION Dropdown & Link */}
-              <div className="relative h-full flex items-center" ref={logisticsRef}>
+              {/* LOGISTICS SERVICES Dropdown */}
+              <div className="relative h-full flex items-center" ref={servicesRef}>
                 <div 
                   className="flex items-center h-full"
-                  onMouseEnter={() => setLogisticsDropdownOpen(true)}
+                  onMouseEnter={() => setServicesDropdownOpen(true)}
                 >
                   <NavLink
                     to="/logistics"
                     className={({ isActive }) => `h-full flex items-center gap-1 font-bold uppercase tracking-wider transition-all border-b-2 whitespace-nowrap px-1.5 ${
-                      isActive || location.pathname.startsWith('/logistics')
+                      isActive || location.pathname.startsWith('/logistics') || location.pathname.startsWith('/services')
                         ? 'text-primary-700 border-primary-600 font-extrabold'
                         : 'text-slate-700 hover:text-primary-700 border-transparent'
                     }`}
                   >
-                    <span>LOGISTICS DIVISION</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${logisticsDropdownOpen ? 'rotate-180 text-primary-700' : 'text-slate-400'}`} />
+                    <span>LOGISTICS SERVICES</span>
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesDropdownOpen ? 'rotate-180 text-primary-700' : 'text-slate-400'}`} />
                   </NavLink>
                 </div>
 
-                {logisticsDropdownOpen && (
+                {servicesDropdownOpen && (
                   <div 
-                    onMouseLeave={() => setLogisticsDropdownOpen(false)}
-                    className="absolute top-full left-0 w-[420px] bg-white rounded-b-xl shadow-2xl border border-slate-200 p-3 grid grid-cols-1 gap-1.5 z-50 animate-fadeIn -mt-px"
+                    onMouseLeave={() => setServicesDropdownOpen(false)}
+                    className="absolute top-full left-1/2 -translate-x-1/2 w-[520px] bg-white rounded-b-2xl shadow-2xl border border-slate-200 p-3 grid grid-cols-2 gap-2 z-50 animate-fadeIn -mt-px"
                   >
-                    <div className="px-3 py-1.5 border-b border-slate-100 flex items-center justify-between">
+                    <div className="col-span-2 px-3 py-1.5 border-b border-slate-100 flex items-center justify-between">
                       <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">
-                        Comprehensive Logistics Services
+                        Full-Spectrum Freight & Transport
                       </span>
                       <span className="text-[10px] font-bold text-primary-700">
-                        Primary Pillar
+                        Global Logistics
                       </span>
                     </div>
 
@@ -223,114 +216,50 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                       <Link
                         key={service.id}
                         to="/logistics"
-                        onClick={() => setLogisticsDropdownOpen(false)}
-                        className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-50 transition-colors group"
+                        onClick={() => setServicesDropdownOpen(false)}
+                        className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors group"
                       >
-                        <div className="w-8 h-8 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-primary-700 group-hover:text-white transition-colors">
-                          <Truck className="w-4 h-4" />
+                        <div className="w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-primary-700 group-hover:text-white transition-colors">
+                          <Truck className="w-3.5 h-3.5" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-slate-900 group-hover:text-primary-700 transition-colors">
-                              {service.title}
-                            </span>
-                            <span className="text-[9px] font-semibold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
-                              {service.badge}
-                            </span>
+                          <div className="text-xs font-bold text-slate-900 group-hover:text-primary-700 transition-colors truncate">
+                            {service.title}
                           </div>
-                          <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">
+                          <p className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">
                             {service.shortDesc}
                           </p>
                         </div>
                       </Link>
                     ))}
 
-                    <div className="p-2 bg-slate-50 rounded-lg border border-slate-100 flex items-center justify-between text-xs text-slate-600">
-                      <span>Explore all freight & transport capabilities</span>
+                    <div className="col-span-2 p-2 bg-slate-50 rounded-lg border border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                      <span>Explore complete multimodal network</span>
                       <Link 
                         to="/logistics"
-                        onClick={() => setLogisticsDropdownOpen(false)}
+                        onClick={() => setServicesDropdownOpen(false)}
                         className="text-primary-700 font-bold hover:underline inline-flex items-center gap-1"
                       >
-                        Logistics Overview <ArrowRight className="w-3.5 h-3.5" />
+                        All Capabilities <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
                   </div>
                 )}
               </div>
 
-              {/* PHARMACY & HEALTHCARE Dropdown & Link */}
-              <div className="relative h-full flex items-center" ref={pharmacyRef}>
-                <div 
-                  className="flex items-center h-full"
-                  onMouseEnter={() => setPharmacyDropdownOpen(true)}
-                >
-                  <NavLink
-                    to="/pharmacy"
-                    className={({ isActive }) => `h-full flex items-center gap-1 font-bold uppercase tracking-wider transition-all border-b-2 whitespace-nowrap px-1.5 ${
-                      isActive || location.pathname.startsWith('/pharmacy') || location.pathname.startsWith('/health')
-                        ? 'text-primary-700 border-primary-600 font-extrabold'
-                        : 'text-slate-700 hover:text-primary-700 border-transparent'
-                    }`}
-                  >
-                    <span>PHARMACY & HEALTHCARE</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${pharmacyDropdownOpen ? 'rotate-180 text-primary-700' : 'text-slate-400'}`} />
-                  </NavLink>
-                </div>
-
-                {pharmacyDropdownOpen && (
-                  <div 
-                    onMouseLeave={() => setPharmacyDropdownOpen(false)}
-                    className="absolute top-full left-0 w-[420px] bg-white rounded-b-xl shadow-2xl border border-slate-200 p-3 grid grid-cols-1 gap-1.5 z-50 animate-fadeIn -mt-px"
-                  >
-                    <div className="px-3 py-1.5 border-b border-slate-100 flex items-center justify-between">
-                      <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">
-                        Pharmacy & Commercial Distribution
-                      </span>
-                      <span className="text-[10px] font-bold text-teal-700">
-                        Retail & Wholesale
-                      </span>
-                    </div>
-
-                    {pharmacyServices.map((service) => (
-                      <Link
-                        key={service.id}
-                        to="/pharmacy"
-                        onClick={() => setPharmacyDropdownOpen(false)}
-                        className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-50 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-teal-700 group-hover:text-white transition-colors">
-                          <Pill className="w-4 h-4" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-slate-900 group-hover:text-teal-700 transition-colors">
-                              {service.title}
-                            </span>
-                            <span className="text-[9px] font-semibold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
-                              {service.badge}
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">
-                            {service.shortDesc}
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
-
-                    <div className="p-2 bg-slate-50 rounded-lg border border-slate-100 flex items-center justify-between text-xs text-slate-600">
-                      <span>View retail pharmacies & wholesale products</span>
-                      <Link 
-                        to="/pharmacy"
-                        onClick={() => setPharmacyDropdownOpen(false)}
-                        className="text-teal-700 font-bold hover:underline inline-flex items-center gap-1"
-                      >
-                        Pharmacy Division <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                )}
-              </div>
+              {/* ROUTE TOOLS & ESTIMATOR */}
+              <a 
+                href="#route-calculator"
+                onClick={(e) => {
+                  if (location.pathname !== '/') {
+                    e.preventDefault();
+                    navigate('/#route-calculator');
+                  }
+                }}
+                className="h-full flex items-center font-bold uppercase tracking-wider text-slate-700 hover:text-primary-700 transition-all border-b-2 border-transparent hover:border-primary-600 cursor-pointer whitespace-nowrap px-1.5"
+              >
+                ROUTE TOOLS
+              </a>
 
               <NavLink 
                 to="/contact" 
@@ -350,16 +279,16 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                 onClick={onOpenSearch}
                 aria-label="Search"
                 className="p-2 text-slate-500 hover:text-primary-700 transition-colors cursor-pointer"
-                title="Search website (Ctrl+K)"
+                title="Search logistics services (Ctrl+K)"
               >
                 <Search className="w-4 h-4" />
               </button>
 
               <button
-                onClick={() => onOpenQuote()}
+                onClick={() => onOpenQuote('Comprehensive Logistics')}
                 className="inline-flex items-center justify-center px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-primary-700 hover:bg-primary-800 active:bg-primary-900 transition-all shadow-xs whitespace-nowrap cursor-pointer"
               >
-                Request a Quote
+                Request a Freight Quote
               </button>
             </div>
 
@@ -374,7 +303,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
               </button>
               
               <button
-                onClick={() => onOpenQuote()}
+                onClick={() => onOpenQuote('Comprehensive Logistics')}
                 className="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-primary-700 text-white shadow-xs"
               >
                 Quote
@@ -410,16 +339,14 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
               <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/90 shrink-0">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-primary-700 flex items-center justify-center text-white shrink-0">
-                    <svg className="w-4.5 h-4.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 2v20M2 12h20"/>
-                    </svg>
+                    <Truck className="w-4.5 h-4.5 text-white" />
                   </div>
                   <div className="flex flex-col">
                     <span className="font-display font-extrabold text-sm text-slate-900 leading-tight">
                       AFRA <span className="text-primary-700">NATIONAL CO.</span>
                     </span>
                     <span className="text-[8px] uppercase tracking-wider font-semibold text-slate-400">
-                      Logistics & Pharmacy
+                      Global Logistics Solutions
                     </span>
                   </div>
                 </div>
@@ -455,7 +382,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                   <ChevronRight className="w-4 h-4 text-slate-300" />
                 </NavLink>
 
-                {/* Primary Pillar: Logistics */}
+                {/* Logistics Division Services */}
                 <div className="pt-2">
                   <NavLink
                     to="/logistics"
@@ -467,32 +394,33 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                     <div className="flex items-center gap-2.5">
                       <Truck className="w-4.5 h-4.5 text-primary-600" />
                       <div>
-                        <div className="text-xs font-bold uppercase tracking-wider">Logistics Division</div>
-                        <div className="text-[10px] text-slate-500">Ocean, Air, Customs, Road & Warehousing</div>
+                        <div className="text-xs font-bold uppercase tracking-wider">Logistics Services</div>
+                        <div className="text-[10px] text-slate-500">Ocean, Air, Customs, Road, Storage & Project</div>
                       </div>
                     </div>
                     <ChevronRight className="w-4 h-4 text-slate-400" />
                   </NavLink>
                 </div>
 
-                {/* Pillar 2: Pharmacy & Healthcare */}
+                {/* Quick Route Estimator */}
                 <div className="pt-1">
-                  <NavLink
-                    to="/pharmacy"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={({ isActive }) => `flex items-center justify-between p-3 rounded-xl transition-colors border ${
-                      isActive ? 'bg-teal-50 border-teal-300 text-teal-800' : 'bg-slate-50 border-slate-200/80 text-slate-900'
-                    }`}
+                  <a
+                    href="#route-calculator"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      if (location.pathname !== '/') navigate('/#route-calculator');
+                    }}
+                    className="flex items-center justify-between p-3 rounded-xl transition-colors border bg-slate-50 border-slate-200/80 text-slate-900 hover:bg-slate-100"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Pill className="w-4.5 h-4.5 text-teal-600" />
+                      <Calculator className="w-4.5 h-4.5 text-sky-600" />
                       <div>
-                        <div className="text-xs font-bold uppercase tracking-wider">Pharmacy & Healthcare</div>
-                        <div className="text-[10px] text-slate-500">Retail Stores, Products & Wholesale Supply</div>
+                        <div className="text-xs font-bold uppercase tracking-wider">Route & Transit Tools</div>
+                        <div className="text-[10px] text-slate-500">Instant transit time & equipment calculator</div>
                       </div>
                     </div>
                     <ChevronRight className="w-4 h-4 text-slate-400" />
-                  </NavLink>
+                  </a>
                 </div>
 
                 <div className="pt-2 border-t border-slate-100"></div>
@@ -528,11 +456,11 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    onOpenQuote();
+                    onOpenQuote('Comprehensive Logistics');
                   }}
                   className="w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-primary-700 hover:bg-primary-800 text-center shadow-xs cursor-pointer"
                 >
-                  Request a Quote
+                  Request a Freight Quote
                 </button>
                 
                 <a
@@ -565,16 +493,16 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
             className="flex flex-col items-center justify-center py-1 text-slate-600 active:text-primary-700"
           >
             <Truck className="w-5 h-5 mb-0.5 text-primary-600" />
-            <span className="text-[10px] font-semibold">Logistics</span>
+            <span className="text-[10px] font-semibold">Services</span>
           </Link>
 
-          <Link
-            to="/pharmacy"
+          <button
+            onClick={() => onOpenQuote('Comprehensive Logistics')}
             className="flex flex-col items-center justify-center py-1 text-slate-600 active:text-primary-700"
           >
-            <Pill className="w-5 h-5 mb-0.5 text-teal-600" />
-            <span className="text-[10px] font-semibold">Pharmacy</span>
-          </Link>
+            <Calculator className="w-5 h-5 mb-0.5 text-sky-600" />
+            <span className="text-[10px] font-semibold">Quote</span>
+          </button>
 
           <a
             href={`tel:${companyDetails.phone.replace(/[^0-9+]/g, '')}`}

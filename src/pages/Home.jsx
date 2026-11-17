@@ -4,63 +4,79 @@ import {
   ArrowRight, 
   ShieldCheck, 
   Truck, 
-  Pill,
-  Ship,
-  Plane,
-  FileCheck,
-  Warehouse,
+  Ship, 
+  Plane, 
+  Warehouse, 
+  FileCheck, 
   CheckCircle2, 
   Clock, 
   Globe2, 
-  ChevronRight,
-  ChevronLeft,
-  Building2,
-  Award,
-  Layers,
-  HeartHandshake,
-  TrendingUp,
-  MapPin,
-  PackageCheck,
-  ShoppingBag
+  ChevronRight, 
+  ChevronLeft, 
+  Building2, 
+  Award, 
+  Layers, 
+  Compass, 
+  Box, 
+  Calculator, 
+  MapPin, 
+  BarChart3,
+  Calendar,
+  Sparkles
 } from 'lucide-react';
 import { 
   companyDetails,
   logisticsServices, 
-  pharmacyServices,
   clientStats, 
-  corporateValues 
+  corporateValues,
+  popularRoutes,
+  testimonials 
 } from '../data/servicesData';
 
 export default function Home({ onOpenQuote }) {
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  // Hero carousel emphasizing the 2 primary pillars: Logistics (primary) and Pharmacy/Healthcare
+  // Interactive Route Calculator State
+  const [selectedRouteIdx, setSelectedRouteIdx] = useState(0);
+  const [selectedCargoMode, setSelectedCargoMode] = useState('ocean-fcl');
+  const [cargoWeightKg, setCargoWeightKg] = useState('15000');
+
+  // Hero carousel emphasizing pure multimodal logistics
   const heroSlides = [
     {
-      title: "Comprehensive Logistics & Global Supply Chain Solutions",
-      subtitle: "Delivering full-scale freight forwarding across Ocean, Air, Land transportation, specialized Customs Clearance, and extensive Warehousing & Storage facilities.",
-      tag: "CORE PILLAR: LOGISTICS DIVISION",
+      title: "Comprehensive Logistics & Global Supply Chain Infrastructure",
+      subtitle: "Empowering international trade with full-scale maritime Ocean Freight, express Air Cargo, licensed Customs Clearance, domestic Road Haulage, and 120,000+ m² of modern Warehousing.",
+      tag: "GLOBAL FREIGHT FORWARDING",
       cta: "Explore Logistics Services",
       targetLink: "/logistics",
       bgImage: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1920&q=80",
       accent: "primary"
     },
     {
-      title: "Trusted Pharmacy Network & Healthcare Distribution",
-      subtitle: "Powering community wellness through modern retail pharmacies, authentic consumer healthcare products, and high-volume wholesale pharmacy distribution.",
-      tag: "CORE PILLAR: PHARMACY & HEALTHCARE",
-      cta: "Explore Pharmacy Division",
-      targetLink: "/pharmacy",
-      bgImage: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1920&q=80",
-      accent: "teal"
-    },
-    {
-      title: "Multimodal Freight Forwarding: Ocean, Air & Road",
-      subtitle: "Scalable commercial shipping with global maritime line connectivity, express international air cargo allocations, and dedicated domestic trucking fleets.",
-      tag: "WORLDWIDE FREIGHT INFRASTRUCTURE",
-      cta: "Request Freight Quote",
+      title: "Maritime Ocean Freight: FCL & LCL Container Lines",
+      subtitle: "Connecting major worldwide shipping alliances with regional deepwater terminals. Guaranteed container allocations, high-cube equipment, and real-time vessel tracking.",
+      tag: "WORLDWIDE MARITIME LOGISTICS",
+      cta: "View Ocean Freight Capabilities",
       targetLink: "/logistics",
       bgImage: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=80",
+      accent: "primary"
+    },
+    {
+      title: "Licensed Customs Brokerage & Zero-Delay Border Clearance",
+      subtitle: "In-house licensed customs brokers stationed at seaports, airports, and border crossings. Accurate HS code classification, duty optimization, and zero demurrage protocols.",
+      tag: "LICENSED CUSTOMS BROKERAGE",
+      cta: "Customs Clearance Details",
+      targetLink: "/logistics",
+      bgImage: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1920&q=80",
+      accent: "primary"
+    },
+    {
+      title: "Strategic Contract Warehousing & GPS Fleet Haulage",
+      subtitle: "Over 120,000 sq. meters of modern racked storage, automated Warehouse Management Systems (WMS), and full-truckload (FTL) commercial haulage across national transport corridors.",
+      tag: "WAREHOUSING & ROAD HAULAGE",
+      cta: "Explore Warehousing Solutions",
+      targetLink: "/logistics",
+      bgImage: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1920&q=80",
       accent: "primary"
     }
   ];
@@ -121,10 +137,10 @@ export default function Home({ onOpenQuote }) {
                   </Link>
 
                   <button
-                    onClick={() => onOpenQuote()}
+                    onClick={() => onOpenQuote('Comprehensive Logistics')}
                     className="px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Request Proposal</span>
+                    <span>Request Rate Proposal</span>
                   </button>
                 </div>
 
@@ -190,53 +206,43 @@ export default function Home({ onOpenQuote }) {
           
           <div className="lg:col-span-7 space-y-4 sm:space-y-5">
             <span className="text-xs font-bold text-primary-600 uppercase tracking-widest block">
-              CORPORATE OVERVIEW
+              CORPORATE PROFILE
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950 tracking-tight leading-tight">
-              Afra National Co. — Building Critical Commercial Infrastructure Across Logistics & Healthcare
+              Afra National Co. — Integrated Commercial Logistics & Global Freight Infrastructure
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm sm:text-base leading-relaxed">
-              Afra National Co. operates as a dynamic multi-industry group dedicated to accelerating regional trade and consumer health. Our strategic enterprise model brings together two complementary business pillars: a full-service, global logistics infrastructure and an extensive retail pharmacy and healthcare product distribution network.
+              Afra National Co. operates as a premier logistics solutions provider dedicated to moving commercial cargo safely, efficiently, and compliantly across global trade corridors. With deep operational expertise across ocean shipping lines, air cargo charters, border customs brokerage, and road haulage, we deliver end-to-end supply chain reliability.
             </p>
             <p className="text-slate-600 text-xs sm:text-sm sm:text-base leading-relaxed">
-              By combining international freight forwarding capabilities with licensed pharmaceutical supply chains, we provide commercial enterprises, manufacturers, and consumers with seamless access to world-class supply lines and trusted health essentials.
+              We eliminate traditional transport bottlenecks through single-contract accountability, proprietary fleet telematics, licensed in-house customs brokers, and expansive contract warehousing facilities. Whether managing full-container trans-oceanic freight or urgent domestic distribution, we engineer logistics that scale with your enterprise.
             </p>
 
-            {/* Two Pillars Summary Cards */}
-            <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              <Link 
-                to="/logistics"
-                className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-primary-300 hover:bg-primary-50/40 transition-all group"
-              >
-                <div className="flex items-center gap-2 mb-1.5">
-                  <div className="w-8 h-8 rounded-lg bg-primary-600 text-white flex items-center justify-center shrink-0">
-                    <Truck className="w-4 h-4" />
-                  </div>
-                  <span className="text-xs font-bold text-slate-900 group-hover:text-primary-700 uppercase tracking-wider">
-                    Pillar 1: Logistics
-                  </span>
+            {/* Core Capability Badges */}
+            <div className="pt-2 grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div className="flex items-center gap-2 mb-1">
+                  <Ship className="w-4 h-4 text-primary-600" />
+                  <span className="text-xs font-bold text-slate-900">Ocean Lines</span>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Ocean & Air Freight, Customs Clearance, Fleet Transport & Warehousing.
-                </p>
-              </Link>
+                <p className="text-[11px] text-slate-500">FCL & LCL direct maritime allocations</p>
+              </div>
 
-              <Link 
-                to="/pharmacy"
-                className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-teal-300 hover:bg-teal-50/40 transition-all group"
-              >
-                <div className="flex items-center gap-2 mb-1.5">
-                  <div className="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0">
-                    <Pill className="w-4 h-4" />
-                  </div>
-                  <span className="text-xs font-bold text-slate-900 group-hover:text-teal-700 uppercase tracking-wider">
-                    Pillar 2: Pharmacy
-                  </span>
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div className="flex items-center gap-2 mb-1">
+                  <FileCheck className="w-4 h-4 text-primary-600" />
+                  <span className="text-xs font-bold text-slate-900">Customs Brokerage</span>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Retail Pharmacies, Wellness Products & B2B Wholesale Distribution.
-                </p>
-              </Link>
+                <p className="text-[11px] text-slate-500">In-house licensed port clearing</p>
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 col-span-2 sm:col-span-1">
+                <div className="flex items-center gap-2 mb-1">
+                  <Warehouse className="w-4 h-4 text-primary-600" />
+                  <span className="text-xs font-bold text-slate-900">120,000+ m²</span>
+                </div>
+                <p className="text-[11px] text-slate-500">Modern racked storage & WMS</p>
+              </div>
             </div>
           </div>
 
@@ -249,9 +255,9 @@ export default function Home({ onOpenQuote }) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/30 to-transparent"></div>
               <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 text-white space-y-1">
-                <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-primary-300">CORE OBJECTIVE</div>
-                <h3 className="text-base sm:text-xl font-bold">Reliable Supply Chains & Community Health</h3>
-                <p className="text-[11px] sm:text-xs text-slate-200">Delivering commercial value through integrated transport and quality healthcare distribution.</p>
+                <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-sky-400">CORE OBJECTIVE</div>
+                <h3 className="text-base sm:text-xl font-bold">Uninterrupted Global Supply Lines</h3>
+                <p className="text-[11px] sm:text-xs text-slate-200">Delivering commercial value through multimodal transport precision and border brokerage excellence.</p>
               </div>
             </div>
           </div>
@@ -259,21 +265,21 @@ export default function Home({ onOpenQuote }) {
         </div>
       </section>
 
-      {/* 4. PRIMARY PILLAR 1: COMPREHENSIVE LOGISTICS DIVISION (STRONGEST EMPHASIS) */}
-      <section id="logistics-division" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8">
+      {/* 4. CORE LOGISTICS SERVICES (ALL 6 SERVICE LINES) */}
+      <section id="logistics-services" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8">
         
-        {/* Pillar Header with Badge */}
+        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4 pb-4 border-b border-slate-200">
           <div className="max-w-3xl space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 border border-primary-200 text-primary-700 text-xs font-extrabold uppercase tracking-widest">
               <Truck className="w-3.5 h-3.5" />
-              <span>PRIMARY CORE PILLAR</span>
+              <span>LOGISTICS SOLUTIONS PORTFOLIO</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950 tracking-tight">
-              Logistics Division — Full-Range Supply Chain Solutions
+              Full-Spectrum Freight Forwarding & Supply Chain Capabilities
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm sm:text-base leading-relaxed">
-              Afra National Co. operates as a comprehensive, end-to-end logistics partner. We provide complete commercial freight forwarding, regulatory customs brokerage, inland haulage, and scalable warehousing solutions designed for high efficiency and total reliability.
+              From international container shipping and express air charters to licensed customs brokerage, inland haulage, and scalable warehousing, we engineer tailored logistics for your enterprise cargo.
             </p>
           </div>
 
@@ -282,13 +288,13 @@ export default function Home({ onOpenQuote }) {
               to="/logistics"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm bg-primary-700 hover:bg-primary-800 text-white shadow-sm transition-all"
             >
-              <span>Explore All Logistics Services</span>
+              <span>Explore All Specifications</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
 
-        {/* 5 Core Logistics Service Lines Grid */}
+        {/* 6 Core Logistics Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {logisticsServices.map((service) => (
             <div
@@ -307,6 +313,9 @@ export default function Home({ onOpenQuote }) {
                     {service.badge}
                   </span>
                   <div className="absolute bottom-3 left-3 right-3 text-white">
+                    <span className="text-[11px] text-sky-400 font-semibold uppercase tracking-wider block">
+                      {service.category}
+                    </span>
                     <h3 className="text-lg sm:text-xl font-bold tracking-tight">
                       {service.title}
                     </h3>
@@ -320,7 +329,7 @@ export default function Home({ onOpenQuote }) {
 
                   <div className="space-y-1.5 border-t border-slate-100 pt-3">
                     <span className="text-[10px] font-bold text-slate-900 uppercase tracking-wider block">
-                      Service Highlights:
+                      Operational Highlights:
                     </span>
                     {service.features.slice(0, 2).map((feat, fIdx) => (
                       <div key={fIdx} className="flex items-start gap-1.5 text-xs text-slate-600">
@@ -342,7 +351,7 @@ export default function Home({ onOpenQuote }) {
                     <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                   <button
-                    onClick={() => onOpenQuote(`Logistics: ${service.title}`)}
+                    onClick={() => onOpenQuote(service.title)}
                     className="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
                   >
                     Request Rate
@@ -351,148 +360,148 @@ export default function Home({ onOpenQuote }) {
               </div>
             </div>
           ))}
-
-          {/* 6th Card: Custom Multimodal Logistics Proposal */}
-          <div className="bg-gradient-to-br from-primary-900 to-navy-950 rounded-2xl p-6 sm:p-7 text-white flex flex-col justify-between border border-primary-800 shadow-soft">
-            <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-primary-300">
-                <Ship className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-bold tracking-tight">Need a Tailored Commercial Freight Plan?</h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                We design integrated multi-service contracts combining ocean containers, air charters, customs clearance, and warehouse staging under a single SLA.
-              </p>
-              <div className="space-y-1.5 text-xs text-primary-200 pt-2">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Single-Point Account Director</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Competitive Volume Tariff Agreements</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>24/7 Shipment Telematics & Tracking</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-6">
-              <button
-                onClick={() => onOpenQuote('Comprehensive Logistics')}
-                className="w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider bg-white text-navy-950 hover:bg-slate-100 transition-colors shadow-sm text-center cursor-pointer"
-              >
-                Inquire For Dedicated Contract
-              </button>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* 5. PRIMARY PILLAR 2: PHARMACY & HEALTHCARE PRODUCTS DIVISION */}
-      <section id="pharmacy-division" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8">
-        
-        {/* Pillar Header with Badge */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4 pb-4 border-b border-slate-200">
-          <div className="max-w-3xl space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-extrabold uppercase tracking-widest">
-              <Pill className="w-3.5 h-3.5" />
-              <span>CORE PILLAR: PHARMACY & DISTRIBUTION</span>
+      {/* 5. INTERACTIVE FREIGHT ROUTE & TRANSIT ESTIMATOR */}
+      <section id="route-calculator" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div className="bg-gradient-to-br from-navy-950 via-slate-900 to-navy-950 text-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-800 shadow-2xl">
+          
+          <div className="max-w-3xl mb-8 space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 text-sky-400 text-xs font-bold tracking-widest uppercase border border-sky-500/30">
+              <Calculator className="w-3.5 h-3.5" />
+              <span>FREIGHT ROUTE ESTIMATOR</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950 tracking-tight">
-              Pharmacy & Healthcare Division — Commercial Distribution & Retail Operations
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+              Estimate Transit Timelines & Equipment for Your Trade Corridor
             </h2>
-            <p className="text-slate-600 text-xs sm:text-sm sm:text-base leading-relaxed">
-              Our healthcare division is structured around trusted pharmacy operations, consumer health and wellness product lines, and an extensive wholesale distribution network delivering genuine medicines and medical supplies to retailers, pharmacies, and clinics.
+            <p className="text-slate-300 text-xs sm:text-sm sm:text-base leading-relaxed">
+              Explore standard commercial transit profiles across our most active shipping lanes. Select a corridor to view equipment recommendations and customs protocol.
             </p>
           </div>
 
-          <div className="shrink-0">
-            <Link
-              to="/pharmacy"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm bg-teal-700 hover:bg-teal-800 text-white shadow-sm transition-all"
-            >
-              <span>Explore Pharmacy Products</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-
-        {/* 4 Core Pharmacy Lines */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {pharmacyServices.map((service) => (
-            <div
-              key={service.id}
-              className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
-            >
-              <div>
-                <div className="relative h-44 overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/30 to-transparent"></div>
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-navy-950 shadow-md">
-                    {service.badge}
-                  </span>
-                  <div className="absolute bottom-3 left-3 right-3 text-white">
-                    <h3 className="text-base sm:text-lg font-bold tracking-tight">
-                      {service.title}
-                    </h3>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            {/* Route Selection Tabs */}
+            <div className="lg:col-span-5 space-y-3">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                Select Active Commercial Corridor:
+              </span>
+              {popularRoutes.map((route, idx) => (
+                <button
+                  key={route.id}
+                  onClick={() => setSelectedRouteIdx(idx)}
+                  className={`w-full p-4 rounded-xl text-left transition-all border ${
+                    selectedRouteIdx === idx 
+                      ? 'bg-primary-900/60 border-primary-500 text-white shadow-lg shadow-primary-900/40' 
+                      : 'bg-slate-800/60 border-slate-700/60 text-slate-300 hover:bg-slate-800 hover:text-white'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-xs font-bold text-sky-400">{route.mode}</span>
+                    <span className="text-[11px] font-semibold text-slate-400">{route.estTransit}</span>
                   </div>
-                </div>
-
-                <div className="p-4 space-y-2.5">
-                  <p className="text-slate-600 text-xs leading-relaxed line-clamp-3">
-                    {service.shortDesc}
-                  </p>
-
-                  <div className="space-y-1 border-t border-slate-100 pt-2.5">
-                    {service.features.slice(0, 2).map((feat, fIdx) => (
-                      <div key={fIdx} className="flex items-start gap-1.5 text-[11px] text-slate-600">
-                        <CheckCircle2 className="w-3 h-3 text-teal-600 shrink-0 mt-0.5" />
-                        <span className="line-clamp-1">{feat}</span>
-                      </div>
-                    ))}
+                  <div className="text-sm font-bold text-white flex items-center gap-2">
+                    <span>{route.origin}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-primary-400 shrink-0" />
+                    <span>{route.destination}</span>
                   </div>
-                </div>
-              </div>
-
-              <div className="p-4 pt-0">
-                <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
-                  <Link
-                    to="/pharmacy"
-                    className="text-xs font-bold text-teal-700 hover:text-teal-800 transition-colors group-hover:underline"
-                  >
-                    View Details &rarr;
-                  </Link>
-                  <button
-                    onClick={() => onOpenQuote(`Pharmacy: ${service.title}`)}
-                    className="px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
-                  >
-                    Inquire
-                  </button>
-                </div>
-              </div>
+                </button>
+              ))}
             </div>
-          ))}
+
+            {/* Route Specification Display */}
+            <div className="lg:col-span-7 bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 sm:p-8 space-y-6">
+              
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-700">
+                <div>
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                    CURRENT SELECTION
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-bold text-white mt-0.5">
+                    {popularRoutes[selectedRouteIdx].origin} &rarr; {popularRoutes[selectedRouteIdx].destination}
+                  </h3>
+                </div>
+                <div className="px-3 py-1 rounded-lg bg-primary-600/30 border border-primary-500/40 text-primary-300 text-xs font-bold shrink-0">
+                  {popularRoutes[selectedRouteIdx].mode}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/60">
+                  <span className="text-[11px] text-slate-400 block">Typical Port-to-Port Transit</span>
+                  <span className="text-lg font-bold text-sky-400 mt-0.5 block">
+                    {popularRoutes[selectedRouteIdx].estTransit}
+                  </span>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/60">
+                  <span className="text-[11px] text-slate-400 block">Recommended Equipment</span>
+                  <span className="text-sm font-bold text-white mt-0.5 block">
+                    {popularRoutes[selectedRouteIdx].equipment}
+                  </span>
+                </div>
+              </div>
+
+              <div className="space-y-2 text-xs text-slate-300">
+                <span className="font-bold text-white block uppercase tracking-wider text-[11px]">
+                  Included Route Services with Afra National Co.:
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>In-House Customs Pre-Clearance</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>Real-time Vessel / Flight GPS Tracking</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>Zero Demurrage Protocol Guarantee</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>Optional Drayage to Inland Warehouse</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                <button
+                  onClick={() => onOpenQuote(`${popularRoutes[selectedRouteIdx].mode} (${popularRoutes[selectedRouteIdx].origin} to ${popularRoutes[selectedRouteIdx].destination})`)}
+                  className="flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-primary-600 hover:bg-primary-500 text-white transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Book Rate for This Route</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <Link
+                  to="/logistics"
+                  className="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 text-center transition-colors"
+                >
+                  All Route Options
+                </Link>
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
       </section>
 
-      {/* 6. GROUP PRINCIPLES & OPERATIONAL EXCELLENCE */}
+      {/* 6. OPERATIONAL EXCELLENCE & PRINCIPLES */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-4">
         <div className="bg-slate-900 text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-800">
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-2">
-            <span className="text-[11px] sm:text-xs font-bold text-primary-400 uppercase tracking-widest block">
+            <span className="text-[11px] sm:text-xs font-bold text-sky-400 uppercase tracking-widest block">
               OPERATIONAL EXCELLENCE
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
-              Why Industry Leaders Partner With Afra National Co.
+              Why Commercial Leaders Partner With Afra National Co.
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              Our business operations are grounded in reliability, speed, and strict adherence to international commercial and pharmaceutical standards.
+              Our freight infrastructure is built on precision execution, regulatory adherence, and strict single-contract accountability.
             </p>
           </div>
 
@@ -510,27 +519,61 @@ export default function Home({ onOpenQuote }) {
         </div>
       </section>
 
-      {/* 7. INSTITUTIONAL CALLOUT & RFP BANNER */}
+      {/* 7. CLIENT TESTIMONIALS */}
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
+          <span className="text-xs font-bold text-primary-600 uppercase tracking-widest block">
+            CLIENT ENDORSEMENTS
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight">
+            Trusted by Commercial Importers & Exporters
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {testimonials.map((item, idx) => (
+            <div 
+              key={idx}
+              className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-soft flex flex-col justify-between space-y-4"
+            >
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed italic">
+                "{item.quote}"
+              </p>
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <div className="font-bold text-slate-900 text-xs sm:text-sm">{item.author}</div>
+                  <div className="text-[11px] text-slate-500">{item.role} · {item.org}</div>
+                </div>
+                <div className="w-8 h-8 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center font-bold text-xs shrink-0">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 8. INSTITUTIONAL CALLOUT & RFP BANNER */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-r from-navy-950 via-primary-900 to-navy-950 rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 border border-navy-800">
+        <div className="bg-gradient-to-r from-navy-950 via-primary-950 to-navy-950 rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 border border-navy-800">
           <div className="max-w-2xl space-y-2.5 sm:space-y-3 text-center lg:text-left">
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-primary-400">
-              COMMERCIAL PARTNERSHIPS & PROPOSALS
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sky-400">
+              COMMERCIAL FREIGHT PARTNERSHIPS & CONTRACTS
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
-              Ready to Accelerate Your Logistics or Pharmacy Operations?
+              Ready to Optimize Your Global Freight & Warehousing?
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm sm:text-base leading-relaxed">
-              Connect directly with our logistics route managers or pharmacy wholesale procurement directors. We offer customized corporate quotes, transparent SLAs, and fast response times.
+              Connect directly with our route directors or licensed customs brokerage team. We provide transparent volume rate schedules, guaranteed liner space, and 24/7 telematics support.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
             <button
-              onClick={() => onOpenQuote()}
+              onClick={() => onOpenQuote('Comprehensive Logistics')}
               className="px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-primary-600 hover:bg-primary-500 text-white transition-colors shadow-md text-center cursor-pointer"
             >
-              Request Commercial Proposal
+              Request Rate Proposal
             </button>
             <Link
               to="/contact"
