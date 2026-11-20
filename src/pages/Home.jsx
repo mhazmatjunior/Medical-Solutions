@@ -58,7 +58,7 @@ export default function Home({ onOpenQuote }) {
       tag: "WORLDWIDE MARITIME LOGISTICS",
       cta: "View Ocean Freight Capabilities",
       targetLink: "/logistics",
-      bgImage: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=80",
+      bgImage: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1920&q=80",
       accent: "primary"
     },
     {
@@ -249,8 +249,8 @@ export default function Home({ onOpenQuote }) {
           <div className="lg:col-span-5">
             <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-slate-200">
               <img
-                src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80"
-                alt="Afra National Co. Logistics Center"
+                src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&w=1200&q=80"
+                alt="Afra National Co. Global Logistics Terminal"
                 className="w-full h-64 sm:h-80 lg:h-[420px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/30 to-transparent"></div>

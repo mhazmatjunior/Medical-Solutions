@@ -309,8 +309,8 @@ export default function Logistics({ onOpenQuote }) {
 
             <div className="relative min-h-[300px] lg:min-h-full">
               <img
-                src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80"
-                alt="Modern Warehouse Facility"
+                src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80"
+                alt="Modern High-Bay Warehouse Facility"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-transparent to-transparent hidden lg:block"></div>

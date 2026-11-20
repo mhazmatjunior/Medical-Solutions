@@ -90,7 +90,7 @@ export const logisticsServices = [
       "Order pick-and-pack, kitting, pallet shrink-wrapping, and barcode labeling",
       "24/7 CCTV surveillance, fire-suppression systems, and biometric security access"
     ],
-    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80",
     badge: "120,000+ m² Storage",
     stats: "Real-time WMS Integration"
   },
