@@ -309,7 +309,7 @@ export default function Logistics({ onOpenQuote }) {
 
             <div className="relative min-h-[300px] lg:min-h-full">
               <img
-                src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80"
+                src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=1200&q=80"
                 alt="Modern High-Bay Warehouse Facility"
                 className="w-full h-full object-cover"
               />
