@@ -47,7 +47,7 @@ export default function SearchModal({ isOpen, onClose }) {
     {
       type: 'Company',
       title: 'Who We Are — Corporate Logistics Overview',
-      desc: 'Multimodal supply chain infrastructure, certifications, and group capabilities.',
+      desc: 'Company profile, global shipping network, and quality certifications.',
       path: '/#who-we-are',
       icon: ShieldCheck,
       badge: 'About Us'
@@ -156,3 +156,4 @@ export default function SearchModal({ isOpen, onClose }) {
     </div>
   );
 }
+

@@ -2,7 +2,7 @@
 
 export const companyDetails = {
   name: "Afra National Co.",
-  tagline: "Global Logistics Solutions & Multimodal Freight Infrastructure",
+  tagline: "Freight Forwarding & Customs Clearance",
   phone: "+1 (800) 482-9012",
   emergencyHotline: "+1 (800) 911-AFRA",
   email: "inquiries@afranational.com",
@@ -23,7 +23,7 @@ export const logisticsServices = [
     id: "ocean-freight",
     title: "Ocean Freight",
     category: "Maritime Shipping",
-    shortDesc: "End-to-end maritime container shipping connecting major global shipping lines with regional seaports.",
+    shortDesc: "Reliable container shipping connecting international ports with full (FCL) and shared (LCL) container loads.",
     features: [
       "Full Container Load (FCL) and Less than Container Load (LCL) consolidation",
       "Standard dry containers (20ft, 40ft, 40ft HC), open-top, and flat-rack equipment",
@@ -32,13 +32,13 @@ export const logisticsServices = [
     ],
     image: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80",
     badge: "Global Ocean Lines",
-    stats: "40+ Direct Port Corridors"
+    stats: "18+ Direct Port Corridors"
   },
   {
     id: "air-freight",
     title: "Air Freight",
     category: "Air Cargo & Express",
-    shortDesc: "Fast, reliable international air cargo services with dedicated commercial airline allocations and charter solutions.",
+    shortDesc: "Fast international air freight with scheduled flights and express handling for urgent cargo.",
     features: [
       "Priority express air shipping for high-value and time-critical cargo",
       "Scheduled consolidation services across international hub airports",
@@ -53,7 +53,7 @@ export const logisticsServices = [
     id: "customs-clearance",
     title: "Customs Clearance",
     category: "Regulatory Brokerage",
-    shortDesc: "Licensed in-house customs brokerage ensuring fast border clearance, tariff optimization, and full regulatory compliance.",
+    shortDesc: "In-house licensed customs brokerage ensuring smooth border clearance without delays or hidden fees.",
     features: [
       "Licensed customs brokers stationed at seaports, air cargo terminals, and land borders",
       "Accurate HS code classification and duty rate optimization",
@@ -62,13 +62,13 @@ export const logisticsServices = [
     ],
     image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80",
     badge: "Zero-Delay Customs",
-    stats: "99.8% On-Time Clearance"
+    stats: "98% On-Time Clearance"
   },
   {
     id: "road-transportation",
     title: "Road Transportation",
     category: "Domestic & Cross-Border",
-    shortDesc: "Modern commercial fleet delivering flexible full-truckload (FTL), less-than-truckload (LTL), and cross-border haulage.",
+    shortDesc: "Modern trucking fleet providing reliable full and partial truckloads for local and regional delivery.",
     features: [
       "Scheduled domestic line-haul networks and cross-border commercial routes",
       "Modern fleet of dry box trailers, curtain-siders, flatbeds, and low-boys",
@@ -83,40 +83,40 @@ export const logisticsServices = [
     id: "warehousing-storage",
     title: "Warehousing & Storage",
     category: "Contract Logistics",
-    shortDesc: "Secure, scalable warehouse facilities offering high-bay palletized storage, inventory management, and fulfillment.",
+    shortDesc: "Secure, climate-ready warehouse facilities offering pallet storage, inventory management, and fulfillment.",
     features: [
-      "Over 120,000 sq. meters of modern racked storage and ambient cross-docking yards",
+      "Over 18,000 sq. meters of modern racked storage and ambient cross-docking yards",
       "Advanced Warehouse Management System (WMS) with real-time barcode inventory visibility",
       "Order pick-and-pack, kitting, pallet shrink-wrapping, and barcode labeling",
       "24/7 CCTV surveillance, fire-suppression systems, and biometric security access"
     ],
     image: "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=1200&q=80",
-    badge: "120,000+ m² Storage",
+    badge: "18,000+ m² Storage",
     stats: "Real-time WMS Integration"
   },
   {
     id: "project-cargo",
     title: "Project Cargo & Heavy Lift",
     category: "Specialized Logistics",
-    shortDesc: "Engineered transport solutions for oversized machinery, industrial plant components, and heavy-lift breakbulk shipments.",
+    shortDesc: "Heavy lift cranes and specialized transport for oversized machinery and industrial equipment.",
     features: [
       "Route feasibility surveys, bridge load analyses, and specialized escort permits",
       "Multi-axle hydraulic trailers, modular transporters (SPMT), and heavy mobile cranes",
       "Turnkey mobilization for energy, infrastructure, and construction projects",
       "Dedicated on-site logistics engineers managing stowage, lashing, and safety rigging"
     ],
-    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1733065567694-635cc501ce33?auto=format&fit=crop&w=1200&q=80",
     badge: "Specialized Freight",
-    stats: "Up to 500-Ton Lift Capacity"
+    stats: "Heavy Crane & Rigging"
   }
 ];
 
 // Operational metrics
 export const clientStats = [
-  { label: "Annual Shipments", value: "95K+", sub: "Air, ocean & road shipments handled" },
-  { label: "Storage Facilities", value: "120,000+", sub: "Sq. meters of secure warehousing" },
-  { label: "Direct Trade Corridors", value: "40+", sub: "Global seaport & airport routes" },
-  { label: "Clearance Reliability", value: "99.8%", sub: "On-time customs border clearance" }
+  { label: "Annual Shipments", value: "3,200+", sub: "Air, ocean & road shipments handled" },
+  { label: "Warehouse Space", value: "18,000+", sub: "Sq. meters of secure warehousing" },
+  { label: "Trade Corridors", value: "18+", sub: "Global seaport & airport routes" },
+  { label: "Clearance Reliability", value: "98%", sub: "On-time customs border clearance" }
 ];
 
 // Core corporate pillars & values
@@ -196,3 +196,4 @@ export const popularRoutes = [
     equipment: "Consolidated Palletized Cargo"
   }
 ];
+

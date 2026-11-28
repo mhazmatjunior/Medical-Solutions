@@ -275,3 +275,4 @@ export default function QuoteModal({ isOpen, onClose, initialDepartment = 'Ocean
     </div>
   );
 }
+

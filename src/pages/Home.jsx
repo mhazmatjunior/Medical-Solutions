@@ -44,8 +44,8 @@ export default function Home({ onOpenQuote }) {
   // Hero carousel emphasizing pure multimodal logistics
   const heroSlides = [
     {
-      title: "Comprehensive Logistics & Global Supply Chain Infrastructure",
-      subtitle: "Empowering international trade with full-scale maritime Ocean Freight, express Air Cargo, licensed Customs Clearance, domestic Road Haulage, and 120,000+ m² of modern Warehousing.",
+      title: "Complete Freight Shipping & Logistics Solutions",
+      subtitle: "Moving your cargo smoothly by sea, air, and road — backed by licensed customs clearance and 18,000+ m² of secure warehousing.",
       tag: "GLOBAL FREIGHT FORWARDING",
       cta: "Explore Logistics Services",
       targetLink: "/logistics",
@@ -53,27 +53,27 @@ export default function Home({ onOpenQuote }) {
       accent: "primary"
     },
     {
-      title: "Maritime Ocean Freight: FCL & LCL Container Lines",
-      subtitle: "Connecting major worldwide shipping alliances with regional deepwater terminals. Guaranteed container allocations, high-cube equipment, and real-time vessel tracking.",
-      tag: "WORLDWIDE MARITIME LOGISTICS",
+      title: "Ocean Freight: Full & Shared Container Shipping",
+      subtitle: "Direct container allocations across major shipping routes with real-time tracking and dependable port-to-door delivery.",
+      tag: "MARITIME LOGISTICS",
       cta: "View Ocean Freight Capabilities",
       targetLink: "/logistics",
       bgImage: "https://images.unsplash.com/photo-1524522173746-f628baad3644?auto=format&fit=crop&w=1920&q=80",
       accent: "primary"
     },
     {
-      title: "Licensed Customs Brokerage & Zero-Delay Border Clearance",
-      subtitle: "In-house licensed customs brokers stationed at seaports, airports, and border crossings. Accurate HS code classification, duty optimization, and zero demurrage protocols.",
-      tag: "LICENSED CUSTOMS BROKERAGE",
+      title: "Licensed Customs Brokerage & Fast Clearance",
+      subtitle: "Experienced in-house customs brokers stationed at key ports ensuring rapid duty clearance without delays or storage fees.",
+      tag: "CUSTOMS BROKERAGE",
       cta: "Customs Clearance Details",
       targetLink: "/logistics",
       bgImage: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1920&q=80",
       accent: "primary"
     },
     {
-      title: "Strategic Contract Warehousing & GPS Fleet Haulage",
-      subtitle: "Over 120,000 sq. meters of modern racked storage, automated Warehouse Management Systems (WMS), and full-truckload (FTL) commercial haulage across national transport corridors.",
-      tag: "WAREHOUSING & ROAD HAULAGE",
+      title: "Secure Warehousing & Nationwide Truck Transport",
+      subtitle: "Over 18,000 sq. meters of modern storage space, live inventory tracking, and GPS-monitored trucking for safe delivery.",
+      tag: "WAREHOUSING & TRANSPORT",
       cta: "Explore Warehousing Solutions",
       targetLink: "/logistics",
       bgImage: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1920&q=80",
@@ -114,8 +114,8 @@ export default function Home({ onOpenQuote }) {
             <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center relative z-20">
               <div className="max-w-3xl space-y-3 sm:space-y-5 pt-4 sm:pt-8">
                 
-                <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-sky-300 text-[10px] sm:text-xs font-bold tracking-widest uppercase">
-                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-sky-400"></span>
+                <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-accent-500 text-[10px] sm:text-xs font-bold tracking-widest uppercase">
+                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-accent-500"></span>
                   {slide.tag}
                 </div>
 
@@ -209,13 +209,13 @@ export default function Home({ onOpenQuote }) {
               CORPORATE PROFILE
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950 tracking-tight leading-tight">
-              Afra National Co. — Integrated Commercial Logistics & Global Freight Infrastructure
+              Afra National Co. — Dependable Shipping & Logistics Services
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm sm:text-base leading-relaxed">
-              Afra National Co. operates as a premier logistics solutions provider dedicated to moving commercial cargo safely, efficiently, and compliantly across global trade corridors. With deep operational expertise across ocean shipping lines, air cargo charters, border customs brokerage, and road haulage, we deliver end-to-end supply chain reliability.
+              Afra National Co. helps businesses move commercial cargo safely, efficiently, and compliantly across global trade corridors. We handle international ocean freight, air cargo, licensed customs clearance, road trucking, and modern warehousing under one roof.
             </p>
             <p className="text-slate-600 text-xs sm:text-sm sm:text-base leading-relaxed">
-              We eliminate traditional transport bottlenecks through single-contract accountability, proprietary fleet telematics, licensed in-house customs brokers, and expansive contract warehousing facilities. Whether managing full-container trans-oceanic freight or urgent domestic distribution, we engineer logistics that scale with your enterprise.
+              With our experienced customs brokers, direct shipping lines, and 24/7 shipment tracking, you get clear updates and zero surprises from origin pickup to final destination delivery.
             </p>
 
             {/* Core Capability Badges */}
@@ -239,7 +239,7 @@ export default function Home({ onOpenQuote }) {
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 col-span-2 sm:col-span-1">
                 <div className="flex items-center gap-2 mb-1">
                   <Warehouse className="w-4 h-4 text-primary-600" />
-                  <span className="text-xs font-bold text-slate-900">120,000+ m²</span>
+                  <span className="text-xs font-bold text-slate-900">18,000+ m²</span>
                 </div>
                 <p className="text-[11px] text-slate-500">Modern racked storage & WMS</p>
               </div>
@@ -249,15 +249,15 @@ export default function Home({ onOpenQuote }) {
           <div className="lg:col-span-5">
             <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-slate-200">
               <img
-                src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80"
-                alt="Afra National Co. Global Container Terminal"
+                src="https://images.unsplash.com/photo-1605745341112-85968b19335b?auto=format&fit=crop&w=1200&q=80"
+                alt="Afra National Co. Global Logistics Operations"
                 className="w-full h-64 sm:h-80 lg:h-[420px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/30 to-transparent"></div>
               <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 text-white space-y-1">
-                <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-sky-400">CORE OBJECTIVE</div>
+                <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-accent-500">CORE OBJECTIVE</div>
                 <h3 className="text-base sm:text-xl font-bold">Uninterrupted Global Supply Lines</h3>
-                <p className="text-[11px] sm:text-xs text-slate-200">Delivering commercial value through multimodal transport precision and border brokerage excellence.</p>
+                <p className="text-[11px] sm:text-xs text-slate-200">Reliable cargo delivery through maritime freight, road transport, and swift customs clearance.</p>
               </div>
             </div>
           </div>
@@ -313,7 +313,7 @@ export default function Home({ onOpenQuote }) {
                     {service.badge}
                   </span>
                   <div className="absolute bottom-3 left-3 right-3 text-white">
-                    <span className="text-[11px] text-sky-400 font-semibold uppercase tracking-wider block">
+                    <span className="text-[11px] text-accent-500 font-semibold uppercase tracking-wider block">
                       {service.category}
                     </span>
                     <h3 className="text-lg sm:text-xl font-bold tracking-tight">
@@ -368,7 +368,7 @@ export default function Home({ onOpenQuote }) {
         <div className="bg-gradient-to-br from-navy-950 via-slate-900 to-navy-950 text-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-800 shadow-2xl">
           
           <div className="max-w-3xl mb-8 space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 text-sky-400 text-xs font-bold tracking-widest uppercase border border-sky-500/30">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-600/20 text-accent-500 text-xs font-bold tracking-widest uppercase border border-accent-600/30">
               <Calculator className="w-3.5 h-3.5" />
               <span>FREIGHT ROUTE ESTIMATOR</span>
             </div>
@@ -398,7 +398,7 @@ export default function Home({ onOpenQuote }) {
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-sky-400">{route.mode}</span>
+                    <span className="text-xs font-bold text-accent-500">{route.mode}</span>
                     <span className="text-[11px] font-semibold text-slate-400">{route.estTransit}</span>
                   </div>
                   <div className="text-sm font-bold text-white flex items-center gap-2">
@@ -430,7 +430,7 @@ export default function Home({ onOpenQuote }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/60">
                   <span className="text-[11px] text-slate-400 block">Typical Port-to-Port Transit</span>
-                  <span className="text-lg font-bold text-sky-400 mt-0.5 block">
+                  <span className="text-lg font-bold text-accent-500 mt-0.5 block">
                     {popularRoutes[selectedRouteIdx].estTransit}
                   </span>
                 </div>
@@ -494,14 +494,14 @@ export default function Home({ onOpenQuote }) {
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-4">
         <div className="bg-slate-900 text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-800">
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-2">
-            <span className="text-[11px] sm:text-xs font-bold text-sky-400 uppercase tracking-widest block">
+            <span className="text-[11px] sm:text-xs font-bold text-accent-500 uppercase tracking-widest block">
               OPERATIONAL EXCELLENCE
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
               Why Commercial Leaders Partner With Afra National Co.
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              Our freight infrastructure is built on precision execution, regulatory adherence, and strict single-contract accountability.
+              We deliver dependable shipping, transparent live tracking, and prompt customs clearance for every shipment.
             </p>
           </div>
 
@@ -557,7 +557,7 @@ export default function Home({ onOpenQuote }) {
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-gradient-to-r from-navy-950 via-primary-950 to-navy-950 rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 border border-navy-800">
           <div className="max-w-2xl space-y-2.5 sm:space-y-3 text-center lg:text-left">
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sky-400">
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-accent-500">
               COMMERCIAL FREIGHT PARTNERSHIPS & CONTRACTS
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
@@ -588,3 +588,4 @@ export default function Home({ onOpenQuote }) {
     </div>
   );
 }
+

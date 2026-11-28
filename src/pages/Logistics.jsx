@@ -44,11 +44,11 @@ export default function Logistics({ onOpenQuote }) {
             </div>
 
             <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-              Integrated Freight Forwarding & Global Supply Chain Infrastructure
+              Complete Freight Forwarding & Shipping Solutions
             </h1>
 
             <p className="text-xs sm:text-base lg:text-lg text-slate-300 leading-relaxed font-normal">
-              A comprehensive logistics enterprise providing end-to-end maritime container shipping, scheduled international air cargo, licensed customs brokerage, nationwide road haulage, and high-capacity contract warehousing.
+              Reliable container shipping by sea, international air cargo, licensed customs clearance, nationwide road transport, and secure warehouse storage.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row gap-2.5 sm:gap-4">
@@ -74,8 +74,8 @@ export default function Logistics({ onOpenQuote }) {
       <section id="services-breakdown" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Global Transport Network"
-          title="Multimodal Logistics Capabilities"
-          description="Six dedicated operational branches engineered to move commercial cargo safely, optimize customs duties, and deliver with total milestone visibility."
+          title="Core Freight Services"
+          description="Six dedicated services designed to move your cargo safely, clear customs smoothly, and deliver on time."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -96,7 +96,7 @@ export default function Logistics({ onOpenQuote }) {
                     {service.badge}
                   </span>
                   <div className="absolute bottom-3 left-4 text-white">
-                    <span className="text-xs text-sky-400 font-semibold block uppercase tracking-wider">
+                    <span className="text-xs text-accent-500 font-semibold block uppercase tracking-wider">
                       {service.category}
                     </span>
                     <h3 className="text-lg font-bold">
@@ -273,22 +273,22 @@ export default function Logistics({ onOpenQuote }) {
           <div className="grid grid-cols-1 lg:grid-cols-2">
             
             <div className="p-8 sm:p-12 lg:p-14 space-y-6 flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 text-sky-400 text-xs font-bold tracking-widest uppercase border border-sky-500/30 w-fit">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-600/20 text-accent-500 text-xs font-bold tracking-widest uppercase border border-accent-600/30 w-fit">
                 <Warehouse className="w-3.5 h-3.5" />
-                <span>CONTRACT WAREHOUSING INFRASTRUCTURE</span>
+                <span>SECURE WAREHOUSING & STORAGE</span>
               </div>
 
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                120,000+ m² of Scalable High-Bay Storage & Cross-Docking
+                18,000+ m² of Modern Storage & Distribution Facilities
               </h2>
 
               <p className="text-xs sm:text-base text-slate-300 leading-relaxed font-normal">
-                Our warehousing hubs provide modern pallet racking, automated Warehouse Management System (WMS) barcode integration, 24/7 CCTV surveillance, and flexible contract space tailored to high-volume commercial goods.
+                Our warehouse facilities offer secure pallet racking, barcode inventory tracking, 24/7 security monitoring, and flexible storage tailored to your cargo.
               </p>
 
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="border-l-2 border-primary-500 pl-3">
-                  <div className="text-xl sm:text-2xl font-bold text-white">120K+ m²</div>
+                  <div className="text-xl sm:text-2xl font-bold text-white">18,000+ m²</div>
                   <div className="text-xs text-slate-400">Total storage capacity</div>
                 </div>
                 <div className="border-l-2 border-primary-500 pl-3">
@@ -323,3 +323,4 @@ export default function Logistics({ onOpenQuote }) {
     </div>
   );
 }
+

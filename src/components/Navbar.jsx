@@ -99,8 +99,8 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
             
             <div className="flex items-center gap-6">
               <span className="flex items-center gap-1.5 text-slate-300 font-medium">
-                <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
-                Global Logistics Network · Licensed Customs Brokerage · Multimodal Infrastructure
+                <ShieldCheck className="w-3.5 h-3.5 text-accent-500" />
+                Global Shipping · Customs Clearance · Road Transport
               </span>
               <span className="hidden lg:flex items-center gap-1.5 text-slate-400">
                 <Clock className="w-3.5 h-3.5 text-slate-400" />
@@ -113,7 +113,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                 href={`tel:${companyDetails.phone.replace(/[^0-9+]/g, '')}`} 
                 className="flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors"
               >
-                <Phone className="w-3 h-3 text-sky-400" />
+                <Phone className="w-3 h-3 text-accent-500" />
                 <span className="font-semibold">{companyDetails.phone}</span>
               </a>
 
@@ -123,7 +123,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                 href={`mailto:${companyDetails.email}`} 
                 className="hidden md:flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
               >
-                <Mail className="w-3 h-3 text-sky-400" />
+                <Mail className="w-3 h-3 text-accent-500" />
                 <span>{companyDetails.email}</span>
               </a>
             </div>
@@ -146,7 +146,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                     AFRA <span className="text-primary-700">NATIONAL CO.</span>
                   </span>
                   <span className="text-[8px] sm:text-[9px] tracking-wider uppercase font-semibold text-slate-400 leading-none mt-0.5">
-                    Global Logistics Solutions
+                    Freight & Logistics Services
                   </span>
                 </div>
               </Link>
@@ -346,7 +346,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                       AFRA <span className="text-primary-700">NATIONAL CO.</span>
                     </span>
                     <span className="text-[8px] uppercase tracking-wider font-semibold text-slate-400">
-                      Global Logistics Solutions
+                      Freight & Logistics Services
                     </span>
                   </div>
                 </div>
@@ -516,3 +516,4 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
     </>
   );
 }
+

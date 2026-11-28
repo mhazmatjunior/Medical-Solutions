@@ -20,3 +20,4 @@ export default function SectionHeading({ title, description, align = 'center', l
     </div>
   );
 }
+
