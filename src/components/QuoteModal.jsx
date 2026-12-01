@@ -45,7 +45,7 @@ export default function QuoteModal({ isOpen, onClose, initialDepartment = 'Ocean
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-navy-950 via-slate-900 to-primary-950 px-5 sm:px-6 py-4 sm:py-5 text-white relative shrink-0">
+        <div className="bg-gradient-to-r from-navy-950 via-primary-950 to-navy-900 px-5 sm:px-6 py-4 sm:py-5 text-white relative shrink-0 border-b-4 border-b-accent-400">
           <button 
             onClick={resetAndClose}
             className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
@@ -53,11 +53,11 @@ export default function QuoteModal({ isOpen, onClose, initialDepartment = 'Ocean
           >
             <X className="w-5 h-5" />
           </button>
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-primary-500/20 text-primary-300 text-[10px] sm:text-xs font-semibold mb-1 border border-primary-500/30">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-accent-400/15 text-accent-300 text-[10px] sm:text-xs font-bold mb-1 border border-accent-400/40">
             <Truck className="w-3.5 h-3.5" />
             <span>Commercial Freight RFP Desk</span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-bold tracking-tight">Request a Freight & Logistics Rate</h3>
+          <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight">Request a Freight & Logistics Rate</h3>
           <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
             Get an itemized commercial proposal from our route operations desk within 2 business hours.
           </p>
@@ -258,7 +258,7 @@ export default function QuoteModal({ isOpen, onClose, initialDepartment = 'Ocean
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-3 px-4 bg-primary-700 hover:bg-primary-800 text-white rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 bg-accent-400 hover:bg-accent-300 text-navy-950 rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Submit Freight Rate Request</span>
                 <Send className="w-4 h-4" />

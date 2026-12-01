@@ -114,12 +114,12 @@ export default function Home({ onOpenQuote }) {
             <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center relative z-20">
               <div className="max-w-3xl space-y-3 sm:space-y-5 pt-4 sm:pt-8">
                 
-                <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-accent-500 text-[10px] sm:text-xs font-bold tracking-widest uppercase">
-                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-accent-500"></span>
+                <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-accent-400/15 backdrop-blur-md border border-accent-400/50 text-accent-300 text-[10px] sm:text-xs font-extrabold tracking-widest uppercase">
+                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-accent-400 animate-pulse"></span>
                   {slide.tag}
                 </div>
 
-                <h1 className="text-2xl sm:text-4xl lg:text-5.5xl font-extrabold text-white tracking-tight leading-[1.15]">
+                <h1 className="font-display text-2xl sm:text-4xl lg:text-5.5xl font-extrabold text-white tracking-tight leading-[1.12]">
                   {slide.title}
                 </h1>
 
@@ -130,7 +130,7 @@ export default function Home({ onOpenQuote }) {
                 <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3.5">
                   <Link
                     to={slide.targetLink}
-                    className="px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-primary-600 hover:bg-primary-500 active:bg-primary-700 transition-all shadow-lg shadow-primary-600/30 flex items-center justify-center gap-2 cursor-pointer"
+                    className="px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-primary-500 hover:bg-primary-400 active:bg-primary-600 transition-all shadow-lg shadow-primary-500/30 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>{slide.cta}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -138,7 +138,7 @@ export default function Home({ onOpenQuote }) {
 
                   <button
                     onClick={() => onOpenQuote('Comprehensive Logistics')}
-                    className="px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-extrabold text-xs sm:text-sm text-navy-950 bg-accent-400 hover:bg-accent-300 active:bg-accent-500 transition-all shadow-lg shadow-accent-400/20 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Request Rate Proposal</span>
                   </button>
@@ -173,7 +173,7 @@ export default function Home({ onOpenQuote }) {
               key={idx}
               onClick={() => setCurrentSlide(idx)}
               className={`h-1.5 sm:h-2 rounded-full transition-all cursor-pointer ${
-                currentSlide === idx ? 'w-6 sm:w-8 bg-primary-500' : 'w-1.5 sm:w-2 bg-white/40 hover:bg-white/60'
+                currentSlide === idx ? 'w-6 sm:w-8 bg-accent-400' : 'w-1.5 sm:w-2 bg-white/40 hover:bg-white/60'
               }`}
               aria-label={`Go to slide ${idx + 1}`}
             />
@@ -183,13 +183,13 @@ export default function Home({ onOpenQuote }) {
 
       {/* 2. STATS & CAPACITY BAR */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-14 relative z-30">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 bg-white p-3.5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-xl">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 bg-white p-3.5 sm:p-7 rounded-2xl border border-slate-200/90 border-t-4 border-t-accent-400 shadow-xl">
           {clientStats.map((stat, idx) => (
             <div key={idx} className="p-2 sm:p-3 text-center border-r last:border-r-0 even:border-r-0 lg:even:border-r border-slate-100">
-              <div className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950 tracking-tight">
+              <div className="font-display text-xl sm:text-3xl lg:text-4xl font-extrabold text-primary-600 tracking-tight">
                 {stat.value}
               </div>
-              <div className="font-bold text-slate-800 text-[11px] sm:text-sm mt-0.5 sm:mt-1">
+              <div className="font-bold text-navy-950 text-[11px] sm:text-sm mt-0.5 sm:mt-1">
                 {stat.label}
               </div>
               <div className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">
@@ -205,10 +205,11 @@ export default function Home({ onOpenQuote }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-            <span className="text-xs font-bold text-primary-600 uppercase tracking-widest block">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-100 border border-accent-300 text-navy-950 text-[11px] font-extrabold uppercase tracking-widest">
+              <span className="w-2 h-2 rounded-full bg-primary-500"></span>
               CORPORATE PROFILE
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950 tracking-tight leading-tight">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950 tracking-tight leading-tight">
               Afra National Co. — Dependable Shipping & Logistics Services
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm sm:text-base leading-relaxed">
@@ -220,26 +221,32 @@ export default function Home({ onOpenQuote }) {
 
             {/* Core Capability Badges */}
             <div className="pt-2 grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="p-3.5 rounded-xl bg-white border border-slate-200/90 hover:border-primary-300 hover:shadow-md transition-all">
                 <div className="flex items-center gap-2 mb-1">
-                  <Ship className="w-4 h-4 text-primary-600" />
-                  <span className="text-xs font-bold text-slate-900">Ocean Lines</span>
+                  <div className="w-7 h-7 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center shrink-0">
+                    <Ship className="w-4 h-4" />
+                  </div>
+                  <span className="text-xs font-bold text-navy-950">Ocean Lines</span>
                 </div>
                 <p className="text-[11px] text-slate-500">FCL & LCL direct maritime allocations</p>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="p-3.5 rounded-xl bg-white border border-slate-200/90 hover:border-primary-300 hover:shadow-md transition-all">
                 <div className="flex items-center gap-2 mb-1">
-                  <FileCheck className="w-4 h-4 text-primary-600" />
-                  <span className="text-xs font-bold text-slate-900">Customs Brokerage</span>
+                  <div className="w-7 h-7 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center shrink-0">
+                    <FileCheck className="w-4 h-4" />
+                  </div>
+                  <span className="text-xs font-bold text-navy-950">Customs Brokerage</span>
                 </div>
                 <p className="text-[11px] text-slate-500">In-house licensed port clearing</p>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 col-span-2 sm:col-span-1">
+              <div className="p-3.5 rounded-xl bg-white border border-slate-200/90 hover:border-primary-300 hover:shadow-md transition-all col-span-2 sm:col-span-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <Warehouse className="w-4 h-4 text-primary-600" />
-                  <span className="text-xs font-bold text-slate-900">18,000+ m²</span>
+                  <div className="w-7 h-7 rounded-lg bg-accent-100 text-primary-700 flex items-center justify-center shrink-0">
+                    <Warehouse className="w-4 h-4" />
+                  </div>
+                  <span className="text-xs font-bold text-navy-950">18,000+ m²</span>
                 </div>
                 <p className="text-[11px] text-slate-500">Modern racked storage & WMS</p>
               </div>
@@ -247,16 +254,16 @@ export default function Home({ onOpenQuote }) {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-slate-200 border-b-4 border-b-accent-400">
               <img
                 src="https://images.unsplash.com/photo-1605745341112-85968b19335b?auto=format&fit=crop&w=1200&q=80"
                 alt="Afra National Co. Global Logistics Operations"
                 className="w-full h-64 sm:h-80 lg:h-[420px] object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/30 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
               <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 text-white space-y-1">
-                <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-accent-500">CORE OBJECTIVE</div>
-                <h3 className="text-base sm:text-xl font-bold">Uninterrupted Global Supply Lines</h3>
+                <div className="inline-block px-2 py-0.5 rounded bg-accent-400 text-navy-950 text-[10px] font-extrabold uppercase tracking-wider mb-1">CORE OBJECTIVE</div>
+                <h3 className="font-display text-base sm:text-xl font-bold">Uninterrupted Global Supply Lines</h3>
                 <p className="text-[11px] sm:text-xs text-slate-200">Reliable cargo delivery through maritime freight, road transport, and swift customs clearance.</p>
               </div>
             </div>
@@ -271,11 +278,11 @@ export default function Home({ onOpenQuote }) {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4 pb-4 border-b border-slate-200">
           <div className="max-w-3xl space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 border border-primary-200 text-primary-700 text-xs font-extrabold uppercase tracking-widest">
-              <Truck className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-100 border border-accent-300 text-navy-950 text-xs font-extrabold uppercase tracking-widest">
+              <Truck className="w-3.5 h-3.5 text-primary-600" />
               <span>LOGISTICS SOLUTIONS PORTFOLIO</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950 tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950 tracking-tight">
               Full-Spectrum Freight Forwarding & Supply Chain Capabilities
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm sm:text-base leading-relaxed">
@@ -286,7 +293,7 @@ export default function Home({ onOpenQuote }) {
           <div className="shrink-0">
             <Link
               to="/logistics"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm bg-primary-700 hover:bg-primary-800 text-white shadow-sm transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm bg-primary-500 hover:bg-primary-600 text-white shadow-sm transition-all"
             >
               <span>Explore All Specifications</span>
               <ArrowRight className="w-4 h-4" />
@@ -299,7 +306,7 @@ export default function Home({ onOpenQuote }) {
           {logisticsServices.map((service) => (
             <div
               key={service.id}
-              className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+              className="bg-white rounded-2xl border border-slate-200/90 hover:border-primary-300 overflow-hidden shadow-soft hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="relative h-48 overflow-hidden">
@@ -309,14 +316,14 @@ export default function Home({ onOpenQuote }) {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/30 to-transparent"></div>
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-navy-950 shadow-md">
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-accent-400 text-navy-950 shadow-md">
                     {service.badge}
                   </span>
                   <div className="absolute bottom-3 left-3 right-3 text-white">
-                    <span className="text-[11px] text-accent-500 font-semibold uppercase tracking-wider block">
+                    <span className="text-[11px] text-primary-300 font-bold uppercase tracking-wider block">
                       {service.category}
                     </span>
-                    <h3 className="text-lg sm:text-xl font-bold tracking-tight">
+                    <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight">
                       {service.title}
                     </h3>
                   </div>
@@ -333,7 +340,7 @@ export default function Home({ onOpenQuote }) {
                     </span>
                     {service.features.slice(0, 2).map((feat, fIdx) => (
                       <div key={fIdx} className="flex items-start gap-1.5 text-xs text-slate-600">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-primary-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-primary-500 shrink-0 mt-0.5" />
                         <span className="line-clamp-1">{feat}</span>
                       </div>
                     ))}
@@ -352,7 +359,7 @@ export default function Home({ onOpenQuote }) {
                   </Link>
                   <button
                     onClick={() => onOpenQuote(service.title)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-primary-700 bg-primary-50 hover:bg-accent-400 hover:text-navy-950 transition-colors cursor-pointer"
                   >
                     Request Rate
                   </button>
@@ -365,14 +372,14 @@ export default function Home({ onOpenQuote }) {
 
       {/* 5. INTERACTIVE FREIGHT ROUTE & TRANSIT ESTIMATOR */}
       <section id="route-calculator" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-        <div className="bg-gradient-to-br from-navy-950 via-slate-900 to-navy-950 text-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-800 shadow-2xl">
+        <div className="bg-gradient-to-br from-navy-950 via-primary-950 to-navy-900 text-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-primary-900/60 border-t-4 border-t-accent-400 shadow-2xl">
           
           <div className="max-w-3xl mb-8 space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-600/20 text-accent-500 text-xs font-bold tracking-widest uppercase border border-accent-600/30">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-400/15 text-accent-300 text-xs font-extrabold tracking-widest uppercase border border-accent-400/40">
               <Calculator className="w-3.5 h-3.5" />
               <span>FREIGHT ROUTE ESTIMATOR</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
               Estimate Transit Timelines & Equipment for Your Trade Corridor
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm sm:text-base leading-relaxed">
@@ -393,13 +400,13 @@ export default function Home({ onOpenQuote }) {
                   onClick={() => setSelectedRouteIdx(idx)}
                   className={`w-full p-4 rounded-xl text-left transition-all border ${
                     selectedRouteIdx === idx 
-                      ? 'bg-primary-900/60 border-primary-500 text-white shadow-lg shadow-primary-900/40' 
-                      : 'bg-slate-800/60 border-slate-700/60 text-slate-300 hover:bg-slate-800 hover:text-white'
+                      ? 'bg-primary-700/40 border-accent-400 text-white shadow-lg shadow-primary-950/50' 
+                      : 'bg-navy-900/60 border-primary-900/60 text-slate-300 hover:bg-navy-800 hover:text-white'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-accent-500">{route.mode}</span>
-                    <span className="text-[11px] font-semibold text-slate-400">{route.estTransit}</span>
+                    <span className="text-xs font-bold text-accent-400">{route.mode}</span>
+                    <span className="text-[11px] font-semibold text-slate-300">{route.estTransit}</span>
                   </div>
                   <div className="text-sm font-bold text-white flex items-center gap-2">
                     <span>{route.origin}</span>
@@ -411,31 +418,31 @@ export default function Home({ onOpenQuote }) {
             </div>
 
             {/* Route Specification Display */}
-            <div className="lg:col-span-7 bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 sm:p-8 space-y-6">
+            <div className="lg:col-span-7 bg-navy-900/80 border border-primary-800/50 rounded-2xl p-6 sm:p-8 space-y-6">
               
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-700">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-primary-900/70">
                 <div>
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
                     CURRENT SELECTION
                   </span>
-                  <h3 className="text-lg sm:text-xl font-bold text-white mt-0.5">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-white mt-0.5">
                     {popularRoutes[selectedRouteIdx].origin} &rarr; {popularRoutes[selectedRouteIdx].destination}
                   </h3>
                 </div>
-                <div className="px-3 py-1 rounded-lg bg-primary-600/30 border border-primary-500/40 text-primary-300 text-xs font-bold shrink-0">
+                <div className="px-3 py-1 rounded-lg bg-primary-500/20 border border-primary-400/40 text-primary-300 text-xs font-bold shrink-0">
                   {popularRoutes[selectedRouteIdx].mode}
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/60">
+                <div className="p-3.5 rounded-xl bg-navy-950/70 border border-primary-900/60">
                   <span className="text-[11px] text-slate-400 block">Typical Port-to-Port Transit</span>
-                  <span className="text-lg font-bold text-accent-500 mt-0.5 block">
+                  <span className="font-display text-lg font-extrabold text-accent-400 mt-0.5 block">
                     {popularRoutes[selectedRouteIdx].estTransit}
                   </span>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/60">
+                <div className="p-3.5 rounded-xl bg-navy-950/70 border border-primary-900/60">
                   <span className="text-[11px] text-slate-400 block">Recommended Equipment</span>
                   <span className="text-sm font-bold text-white mt-0.5 block">
                     {popularRoutes[selectedRouteIdx].equipment}
@@ -449,19 +456,19 @@ export default function Home({ onOpenQuote }) {
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-accent-400 shrink-0" />
                     <span>In-House Customs Pre-Clearance</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-accent-400 shrink-0" />
                     <span>Real-time Vessel / Flight GPS Tracking</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-accent-400 shrink-0" />
                     <span>Zero Demurrage Protocol Guarantee</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-accent-400 shrink-0" />
                     <span>Optional Drayage to Inland Warehouse</span>
                   </div>
                 </div>
@@ -470,7 +477,7 @@ export default function Home({ onOpenQuote }) {
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
                 <button
                   onClick={() => onOpenQuote(`${popularRoutes[selectedRouteIdx].mode} (${popularRoutes[selectedRouteIdx].origin} to ${popularRoutes[selectedRouteIdx].destination})`)}
-                  className="flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-primary-600 hover:bg-primary-500 text-white transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-accent-400 hover:bg-accent-300 text-navy-950 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Book Rate for This Route</span>
                   <ArrowRight className="w-4 h-4" />
@@ -492,12 +499,12 @@ export default function Home({ onOpenQuote }) {
 
       {/* 6. OPERATIONAL EXCELLENCE & PRINCIPLES */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-        <div className="bg-slate-900 text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-800">
+        <div className="bg-gradient-to-br from-navy-950 via-navy-900 to-primary-950 text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 border border-primary-900/50">
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-2">
-            <span className="text-[11px] sm:text-xs font-bold text-accent-500 uppercase tracking-widest block">
+            <span className="text-[11px] sm:text-xs font-extrabold text-accent-400 uppercase tracking-widest block">
               OPERATIONAL EXCELLENCE
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
               Why Commercial Leaders Partner With Afra National Co.
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
@@ -507,11 +514,11 @@ export default function Home({ onOpenQuote }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
             {corporateValues.map((val, idx) => (
-              <div key={idx} className="p-4 sm:p-5 rounded-xl bg-slate-800/70 border border-slate-700/80 space-y-2">
-                <div className="w-8 h-8 rounded-lg bg-primary-500/20 text-primary-400 flex items-center justify-center font-bold text-sm">
+              <div key={idx} className="p-4 sm:p-5 rounded-xl bg-navy-900/80 border border-primary-800/40 hover:border-accent-400/50 transition-colors space-y-2.5">
+                <div className="w-9 h-9 rounded-lg bg-accent-400 text-navy-950 flex items-center justify-center font-display font-black text-sm shadow-xs">
                   0{idx + 1}
                 </div>
-                <div className="font-bold text-white text-sm sm:text-base">{val.title}</div>
+                <div className="font-display font-bold text-white text-sm sm:text-base">{val.title}</div>
                 <div className="text-xs text-slate-300 leading-relaxed">{val.desc}</div>
               </div>
             ))}
@@ -522,10 +529,10 @@ export default function Home({ onOpenQuote }) {
       {/* 7. CLIENT TESTIMONIALS */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-4">
         <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
-          <span className="text-xs font-bold text-primary-600 uppercase tracking-widest block">
+          <span className="text-xs font-extrabold text-primary-600 uppercase tracking-widest block">
             CLIENT ENDORSEMENTS
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight">
             Trusted by Commercial Importers & Exporters
           </h2>
         </div>
@@ -534,17 +541,17 @@ export default function Home({ onOpenQuote }) {
           {testimonials.map((item, idx) => (
             <div 
               key={idx}
-              className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-soft flex flex-col justify-between space-y-4"
+              className="bg-white p-6 rounded-2xl border border-slate-200/90 border-t-4 border-t-primary-500 shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-4"
             >
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed italic">
                 "{item.quote}"
               </p>
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                 <div>
-                  <div className="font-bold text-slate-900 text-xs sm:text-sm">{item.author}</div>
+                  <div className="font-bold text-navy-950 text-xs sm:text-sm">{item.author}</div>
                   <div className="text-[11px] text-slate-500">{item.role} · {item.org}</div>
                 </div>
-                <div className="w-8 h-8 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center font-bold text-xs shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-accent-100 text-primary-700 flex items-center justify-center font-bold text-xs shrink-0">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
               </div>
@@ -555,12 +562,12 @@ export default function Home({ onOpenQuote }) {
 
       {/* 8. INSTITUTIONAL CALLOUT & RFP BANNER */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-r from-navy-950 via-primary-950 to-navy-950 rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 border border-navy-800">
+        <div className="bg-gradient-to-r from-primary-900 via-navy-950 to-primary-950 rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 border border-primary-800/50 border-t-4 border-t-accent-400">
           <div className="max-w-2xl space-y-2.5 sm:space-y-3 text-center lg:text-left">
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-accent-500">
+            <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-accent-400">
               COMMERCIAL FREIGHT PARTNERSHIPS & CONTRACTS
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
               Ready to Optimize Your Global Freight & Warehousing?
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm sm:text-base leading-relaxed">
@@ -571,7 +578,7 @@ export default function Home({ onOpenQuote }) {
           <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
             <button
               onClick={() => onOpenQuote('Comprehensive Logistics')}
-              className="px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-primary-600 hover:bg-primary-500 text-white transition-colors shadow-md text-center cursor-pointer"
+              className="px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl font-extrabold text-xs sm:text-sm bg-accent-400 hover:bg-accent-300 text-navy-950 transition-colors shadow-lg text-center cursor-pointer"
             >
               Request Rate Proposal
             </button>

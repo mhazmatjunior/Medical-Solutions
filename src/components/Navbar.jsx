@@ -94,16 +94,16 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
       <header className={`sticky top-0 z-50 w-full bg-white transition-shadow duration-200 ${scrolled ? 'shadow-md border-b border-slate-200' : 'border-b border-slate-200/90'}`}>
         
         {/* Top Corporate Strip */}
-        <div className="bg-slate-900 text-slate-300 text-[11px] border-b border-slate-800 hidden sm:block">
+        <div className="bg-navy-950 text-slate-200 text-[11px] border-b-[3px] border-accent-400 hidden sm:block">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex justify-between items-center">
             
             <div className="flex items-center gap-6">
-              <span className="flex items-center gap-1.5 text-slate-300 font-medium">
-                <ShieldCheck className="w-3.5 h-3.5 text-accent-500" />
+              <span className="flex items-center gap-1.5 text-slate-200 font-medium">
+                <ShieldCheck className="w-3.5 h-3.5 text-accent-400" />
                 Global Shipping · Customs Clearance · Road Transport
               </span>
-              <span className="hidden lg:flex items-center gap-1.5 text-slate-400">
-                <Clock className="w-3.5 h-3.5 text-slate-400" />
+              <span className="hidden lg:flex items-center gap-1.5 text-primary-300 font-medium">
+                <Clock className="w-3.5 h-3.5 text-accent-400" />
                 24/7 Operations Desk
               </span>
             </div>
@@ -111,9 +111,9 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
             <div className="flex items-center gap-5">
               <a 
                 href={`tel:${companyDetails.phone.replace(/[^0-9+]/g, '')}`} 
-                className="flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors"
+                className="flex items-center gap-1.5 text-white hover:text-accent-300 transition-colors"
               >
-                <Phone className="w-3 h-3 text-accent-500" />
+                <Phone className="w-3 h-3 text-accent-400" />
                 <span className="font-semibold">{companyDetails.phone}</span>
               </a>
 
@@ -121,9 +121,9 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
 
               <a 
                 href={`mailto:${companyDetails.email}`} 
-                className="hidden md:flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
+                className="hidden md:flex items-center gap-1.5 text-slate-200 hover:text-accent-300 transition-colors"
               >
-                <Mail className="w-3 h-3 text-accent-500" />
+                <Mail className="w-3 h-3 text-accent-400" />
                 <span>{companyDetails.email}</span>
               </a>
             </div>
@@ -138,14 +138,14 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
             {/* Zone 1: Brand Logo (Left) */}
             <div className="flex items-center shrink-0 z-10">
               <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-primary-700 flex items-center justify-center text-white shadow-xs group-hover:bg-primary-800 transition-colors shrink-0">
-                  <Truck className="w-5 h-5 text-white" />
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-accent-400 border-2 border-primary-500/20 flex items-center justify-center text-primary-700 shadow-sm group-hover:bg-accent-300 transition-colors shrink-0">
+                  <Truck className="w-5 h-5 text-primary-700 stroke-[2.25]" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-display font-extrabold text-sm sm:text-base xl:text-lg tracking-tight text-slate-900 leading-tight">
-                    AFRA <span className="text-primary-700">NATIONAL CO.</span>
+                  <span className="font-display font-extrabold text-sm sm:text-base xl:text-lg tracking-tight text-navy-950 leading-tight">
+                    AFRA <span className="text-primary-500">NATIONAL CO.</span>
                   </span>
-                  <span className="text-[8px] sm:text-[9px] tracking-wider uppercase font-semibold text-slate-400 leading-none mt-0.5">
+                  <span className="text-[8px] sm:text-[9px] tracking-wider uppercase font-bold text-slate-500 leading-none mt-0.5">
                     Freight & Logistics Services
                   </span>
                 </div>
@@ -157,10 +157,10 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
               <NavLink 
                 to="/" 
                 end
-                className={({ isActive }) => `h-full flex items-center font-bold uppercase tracking-wider transition-all border-b-2 whitespace-nowrap px-1.5 ${
+                className={({ isActive }) => `h-full flex items-center font-bold uppercase tracking-wider transition-all border-b-[3px] whitespace-nowrap px-1.5 ${
                   isActive 
-                    ? 'text-primary-700 border-primary-600 font-extrabold' 
-                    : 'text-slate-700 hover:text-primary-700 border-transparent'
+                    ? 'text-primary-600 border-accent-400 font-extrabold' 
+                    : 'text-slate-700 hover:text-primary-600 border-transparent hover:border-primary-300'
                 }`}
               >
                 HOME
@@ -174,7 +174,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                     navigate('/#who-we-are');
                   }
                 }}
-                className="h-full flex items-center font-bold uppercase tracking-wider text-slate-700 hover:text-primary-700 transition-all border-b-2 border-transparent hover:border-primary-600 cursor-pointer whitespace-nowrap px-1.5"
+                className="h-full flex items-center font-bold uppercase tracking-wider text-slate-700 hover:text-primary-600 transition-all border-b-[3px] border-transparent hover:border-primary-300 cursor-pointer whitespace-nowrap px-1.5"
               >
                 WHO WE ARE
               </a>
@@ -187,27 +187,27 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                 >
                   <NavLink
                     to="/logistics"
-                    className={({ isActive }) => `h-full flex items-center gap-1 font-bold uppercase tracking-wider transition-all border-b-2 whitespace-nowrap px-1.5 ${
+                    className={({ isActive }) => `h-full flex items-center gap-1 font-bold uppercase tracking-wider transition-all border-b-[3px] whitespace-nowrap px-1.5 ${
                       isActive || location.pathname.startsWith('/logistics') || location.pathname.startsWith('/services')
-                        ? 'text-primary-700 border-primary-600 font-extrabold'
-                        : 'text-slate-700 hover:text-primary-700 border-transparent'
+                        ? 'text-primary-600 border-accent-400 font-extrabold'
+                        : 'text-slate-700 hover:text-primary-600 border-transparent hover:border-primary-300'
                     }`}
                   >
                     <span>LOGISTICS SERVICES</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesDropdownOpen ? 'rotate-180 text-primary-700' : 'text-slate-400'}`} />
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesDropdownOpen ? 'rotate-180 text-primary-600' : 'text-slate-400'}`} />
                   </NavLink>
                 </div>
 
                 {servicesDropdownOpen && (
                   <div 
                     onMouseLeave={() => setServicesDropdownOpen(false)}
-                    className="absolute top-full left-1/2 -translate-x-1/2 w-[520px] bg-white rounded-b-2xl shadow-2xl border border-slate-200 p-3 grid grid-cols-2 gap-2 z-50 animate-fadeIn -mt-px"
+                    className="absolute top-full left-1/2 -translate-x-1/2 w-[520px] bg-white rounded-b-2xl shadow-2xl border border-slate-200 border-t-[3px] border-t-accent-400 p-3 grid grid-cols-2 gap-2 z-50 animate-fadeIn -mt-px"
                   >
                     <div className="col-span-2 px-3 py-1.5 border-b border-slate-100 flex items-center justify-between">
                       <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">
                         Full-Spectrum Freight & Transport
                       </span>
-                      <span className="text-[10px] font-bold text-primary-700">
+                      <span className="text-[10px] font-bold text-primary-600">
                         Global Logistics
                       </span>
                     </div>
@@ -217,13 +217,13 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                         key={service.id}
                         to="/logistics"
                         onClick={() => setServicesDropdownOpen(false)}
-                        className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors group"
+                        className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-primary-50/70 transition-colors group"
                       >
-                        <div className="w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-primary-700 group-hover:text-white transition-colors">
+                        <div className="w-7 h-7 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-accent-400 group-hover:text-navy-950 transition-colors">
                           <Truck className="w-3.5 h-3.5" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="text-xs font-bold text-slate-900 group-hover:text-primary-700 transition-colors truncate">
+                          <div className="text-xs font-bold text-slate-900 group-hover:text-primary-600 transition-colors truncate">
                             {service.title}
                           </div>
                           <p className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">
@@ -238,7 +238,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                       <Link 
                         to="/logistics"
                         onClick={() => setServicesDropdownOpen(false)}
-                        className="text-primary-700 font-bold hover:underline inline-flex items-center gap-1"
+                        className="text-primary-600 font-bold hover:underline inline-flex items-center gap-1"
                       >
                         All Capabilities <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
@@ -256,17 +256,17 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                     navigate('/#route-calculator');
                   }
                 }}
-                className="h-full flex items-center font-bold uppercase tracking-wider text-slate-700 hover:text-primary-700 transition-all border-b-2 border-transparent hover:border-primary-600 cursor-pointer whitespace-nowrap px-1.5"
+                className="h-full flex items-center font-bold uppercase tracking-wider text-slate-700 hover:text-primary-600 transition-all border-b-[3px] border-transparent hover:border-primary-300 cursor-pointer whitespace-nowrap px-1.5"
               >
                 ROUTE TOOLS
               </a>
 
               <NavLink 
                 to="/contact" 
-                className={({ isActive }) => `h-full flex items-center font-bold uppercase tracking-wider transition-all border-b-2 whitespace-nowrap px-1.5 ${
+                className={({ isActive }) => `h-full flex items-center font-bold uppercase tracking-wider transition-all border-b-[3px] whitespace-nowrap px-1.5 ${
                   isActive 
-                    ? 'text-primary-700 border-primary-600 font-extrabold' 
-                    : 'text-slate-700 hover:text-primary-700 border-transparent'
+                    ? 'text-primary-600 border-accent-400 font-extrabold' 
+                    : 'text-slate-700 hover:text-primary-600 border-transparent hover:border-primary-300'
                 }`}
               >
                 CONTACT US
@@ -278,7 +278,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
               <button
                 onClick={onOpenSearch}
                 aria-label="Search"
-                className="p-2 text-slate-500 hover:text-primary-700 transition-colors cursor-pointer"
+                className="p-2 text-slate-500 hover:text-primary-600 transition-colors cursor-pointer"
                 title="Search logistics services (Ctrl+K)"
               >
                 <Search className="w-4 h-4" />
@@ -286,7 +286,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
 
               <button
                 onClick={() => onOpenQuote('Comprehensive Logistics')}
-                className="inline-flex items-center justify-center px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-primary-700 hover:bg-primary-800 active:bg-primary-900 transition-all shadow-xs whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider text-navy-950 bg-accent-400 hover:bg-accent-300 active:bg-accent-500 transition-all shadow-sm whitespace-nowrap cursor-pointer border border-accent-500/40"
               >
                 Request a Freight Quote
               </button>
@@ -296,7 +296,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
             <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
               <button
                 onClick={onOpenSearch}
-                className="p-2 text-slate-600 hover:text-slate-900 rounded-lg"
+                className="p-2 text-slate-600 hover:text-primary-600 rounded-lg"
                 aria-label="Search"
               >
                 <Search className="w-4.5 h-4.5" />
@@ -304,7 +304,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
               
               <button
                 onClick={() => onOpenQuote('Comprehensive Logistics')}
-                className="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-primary-700 text-white shadow-xs"
+                className="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-accent-400 hover:bg-accent-300 text-navy-950 shadow-xs"
               >
                 Quote
               </button>
@@ -338,12 +338,12 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
               {/* Drawer Top Header (Pinned at top) */}
               <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/90 shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-primary-700 flex items-center justify-center text-white shrink-0">
-                    <Truck className="w-4.5 h-4.5 text-white" />
+                  <div className="w-8 h-8 rounded-lg bg-accent-400 border border-primary-500/20 flex items-center justify-center text-primary-700 shrink-0">
+                    <Truck className="w-4.5 h-4.5 text-primary-700" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="font-display font-extrabold text-sm text-slate-900 leading-tight">
-                      AFRA <span className="text-primary-700">NATIONAL CO.</span>
+                    <span className="font-display font-extrabold text-sm text-navy-950 leading-tight">
+                      AFRA <span className="text-primary-500">NATIONAL CO.</span>
                     </span>
                     <span className="text-[8px] uppercase tracking-wider font-semibold text-slate-400">
                       Freight & Logistics Services
@@ -413,7 +413,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                     className="flex items-center justify-between p-3 rounded-xl transition-colors border bg-slate-50 border-slate-200/80 text-slate-900 hover:bg-slate-100"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Calculator className="w-4.5 h-4.5 text-sky-600" />
+                      <Calculator className="w-4.5 h-4.5 text-primary-500" />
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider">Route & Transit Tools</div>
                         <div className="text-[10px] text-slate-500">Instant transit time & equipment calculator</div>
@@ -458,7 +458,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                     setMobileMenuOpen(false);
                     onOpenQuote('Comprehensive Logistics');
                   }}
-                  className="w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-primary-700 hover:bg-primary-800 text-center shadow-xs cursor-pointer"
+                  className="w-full py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-navy-950 bg-accent-400 hover:bg-accent-300 text-center shadow-xs cursor-pointer"
                 >
                   Request a Freight Quote
                 </button>
@@ -467,7 +467,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                   href={`tel:${companyDetails.phone.replace(/[^0-9+]/g, '')}`}
                   className="w-full py-2.5 px-4 rounded-xl font-bold text-xs text-slate-800 bg-white border border-slate-200 text-center flex items-center justify-center gap-2"
                 >
-                  <Phone className="w-4 h-4 text-primary-700" />
+                  <Phone className="w-4 h-4 text-primary-600" />
                   <span>Call Operations: {companyDetails.phone}</span>
                 </a>
               </div>
@@ -498,17 +498,17 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
 
           <button
             onClick={() => onOpenQuote('Comprehensive Logistics')}
-            className="flex flex-col items-center justify-center py-1 text-slate-600 active:text-primary-700"
+            className="flex flex-col items-center justify-center py-1 text-slate-600 active:text-primary-600"
           >
-            <Calculator className="w-5 h-5 mb-0.5 text-sky-600" />
+            <Calculator className="w-5 h-5 mb-0.5 text-accent-600" />
             <span className="text-[10px] font-semibold">Quote</span>
           </button>
 
           <a
             href={`tel:${companyDetails.phone.replace(/[^0-9+]/g, '')}`}
-            className="flex flex-col items-center justify-center py-1 text-slate-600 active:text-primary-700"
+            className="flex flex-col items-center justify-center py-1 text-slate-600 active:text-primary-600"
           >
-            <Phone className="w-5 h-5 mb-0.5 text-emerald-600" />
+            <Phone className="w-5 h-5 mb-0.5 text-primary-600" />
             <span className="text-[10px] font-semibold">Contact</span>
           </a>
         </div>

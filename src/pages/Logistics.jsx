@@ -32,18 +32,18 @@ export default function Logistics({ onOpenQuote }) {
     <div className="space-y-12 sm:space-y-16 pb-16">
       
       {/* PAGE HERO */}
-      <section className="relative pt-8 pb-14 bg-gradient-to-b from-primary-950 via-navy-900 to-navy-950 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-dot-pattern opacity-10 pointer-events-none"></div>
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-primary-600/20 rounded-full blur-3xl pointer-events-none"></div>
+      <section className="relative pt-8 pb-14 bg-gradient-to-b from-navy-950 via-primary-950 to-navy-950 text-white overflow-hidden border-b-4 border-b-accent-400">
+        <div className="absolute inset-0 bg-dot-pattern opacity-15 pointer-events-none"></div>
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-primary-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-4 sm:space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-500/20 text-primary-300 text-xs font-bold tracking-widest uppercase border border-primary-500/30">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-400/15 text-accent-300 text-xs font-extrabold tracking-widest uppercase border border-accent-400/40">
               <Truck className="w-3.5 h-3.5" />
               <span>AFRA NATIONAL LOGISTICS SOLUTIONS</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
               Complete Freight Forwarding & Shipping Solutions
             </h1>
 
@@ -54,7 +54,7 @@ export default function Logistics({ onOpenQuote }) {
             <div className="pt-2 flex flex-col sm:flex-row gap-2.5 sm:gap-4">
               <button
                 onClick={() => onOpenQuote('Comprehensive Logistics')}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-xs sm:text-sm bg-primary-600 hover:bg-primary-500 active:bg-primary-700 transition-colors shadow-lg shadow-primary-600/30 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl font-extrabold text-xs sm:text-sm bg-accent-400 hover:bg-accent-300 active:bg-accent-500 text-navy-950 transition-colors shadow-lg shadow-accent-400/20 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Request Freight Rate Quote</span>
                 <ArrowRight className="w-4 h-4" />
@@ -82,7 +82,7 @@ export default function Logistics({ onOpenQuote }) {
           {logisticsServices.map((service) => (
             <div
               key={service.id}
-              className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-soft hover:shadow-premium transition-all duration-300 flex flex-col justify-between group"
+              className="bg-white rounded-2xl border border-slate-200/80 hover:border-primary-300 overflow-hidden shadow-soft hover:shadow-premium hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="relative h-48 overflow-hidden">
@@ -91,15 +91,15 @@ export default function Logistics({ onOpenQuote }) {
                     alt={service.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent"></div>
-                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-slate-900 backdrop-blur-md shadow-xs">
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/25 to-transparent"></div>
+                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-accent-400 text-navy-950 shadow-sm">
                     {service.badge}
                   </span>
                   <div className="absolute bottom-3 left-4 text-white">
-                    <span className="text-xs text-accent-500 font-semibold block uppercase tracking-wider">
+                    <span className="text-xs text-primary-300 font-bold block uppercase tracking-wider">
                       {service.category}
                     </span>
-                    <h3 className="text-lg font-bold">
+                    <h3 className="font-display text-lg font-bold">
                       {service.title}
                     </h3>
                   </div>
@@ -117,7 +117,7 @@ export default function Logistics({ onOpenQuote }) {
                     <ul className="space-y-1.5 text-xs text-slate-600">
                       {service.features.map((feat, fIdx) => (
                         <li key={fIdx} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-primary-600 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-primary-500 shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -129,7 +129,7 @@ export default function Logistics({ onOpenQuote }) {
               <div className="p-6 pt-0">
                 <button
                   onClick={() => onOpenQuote(service.title)}
-                  className="w-full py-2.5 rounded-xl text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-100/80 border border-primary-200/60 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2.5 rounded-xl text-xs font-extrabold text-primary-700 bg-primary-50 hover:bg-accent-400 hover:text-navy-950 border border-primary-200/70 hover:border-accent-400 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <span>Request Route & Rate Specs</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -221,18 +221,18 @@ export default function Logistics({ onOpenQuote }) {
             </div>
 
             {/* Output Right Card */}
-            <div className="lg:col-span-5 bg-gradient-to-br from-primary-900 to-navy-950 text-white rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div className="lg:col-span-5 bg-gradient-to-br from-primary-900 via-navy-950 to-navy-900 text-white rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl border-t-4 border-t-accent-400">
               <div className="flex items-center justify-between border-b border-primary-800/80 pb-4">
                 <span className="text-xs font-semibold text-primary-300 uppercase tracking-wider">
                   Estimated Transit Profile
                 </span>
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-primary-600/50 text-white border border-primary-500/40">
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-accent-400 text-navy-950">
                   Standard SLA
                 </span>
               </div>
 
               <div className="space-y-1">
-                <div className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                <div className="font-display text-3xl sm:text-4xl font-extrabold text-accent-400 tracking-tight">
                   {estimatedTransit.split(' ')[0]} {estimatedTransit.split(' ')[1]} {estimatedTransit.split(' ')[2]}
                 </div>
                 <div className="text-xs text-primary-200">
@@ -257,7 +257,7 @@ export default function Logistics({ onOpenQuote }) {
 
               <button
                 onClick={() => onOpenQuote(`${calcTransport.toUpperCase()} (${estimatedTransit})`)}
-                className="w-full py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider bg-white text-navy-950 hover:bg-slate-100 active:bg-slate-200 transition-all shadow-md text-center cursor-pointer"
+                className="w-full py-3.5 rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wider bg-accent-400 text-navy-950 hover:bg-accent-300 active:bg-accent-500 transition-all shadow-md text-center cursor-pointer"
               >
                 Inquire For This Route
               </button>
@@ -269,16 +269,16 @@ export default function Logistics({ onOpenQuote }) {
 
       {/* WAREHOUSING INFRASTRUCTURE CALLOUT */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-slate-900 rounded-3xl overflow-hidden border border-slate-800 text-white">
+        <div className="bg-navy-950 rounded-3xl overflow-hidden border border-primary-900/50 border-t-4 border-t-accent-400 text-white">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             
             <div className="p-8 sm:p-12 lg:p-14 space-y-6 flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-600/20 text-accent-500 text-xs font-bold tracking-widest uppercase border border-accent-600/30 w-fit">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-400/15 text-accent-300 text-xs font-extrabold tracking-widest uppercase border border-accent-400/40 w-fit">
                 <Warehouse className="w-3.5 h-3.5" />
                 <span>SECURE WAREHOUSING & STORAGE</span>
               </div>
 
-              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
                 18,000+ m² of Modern Storage & Distribution Facilities
               </h2>
 
@@ -287,12 +287,12 @@ export default function Logistics({ onOpenQuote }) {
               </p>
 
               <div className="grid grid-cols-2 gap-4 pt-2">
-                <div className="border-l-2 border-primary-500 pl-3">
-                  <div className="text-xl sm:text-2xl font-bold text-white">18,000+ m²</div>
+                <div className="border-l-4 border-accent-400 pl-3">
+                  <div className="font-display text-xl sm:text-2xl font-extrabold text-accent-400">18,000+ m²</div>
                   <div className="text-xs text-slate-400">Total storage capacity</div>
                 </div>
-                <div className="border-l-2 border-primary-500 pl-3">
-                  <div className="text-xl sm:text-2xl font-bold text-white">Real-Time</div>
+                <div className="border-l-4 border-primary-500 pl-3">
+                  <div className="font-display text-xl sm:text-2xl font-extrabold text-primary-300">Real-Time</div>
                   <div className="text-xs text-slate-400">WMS Inventory Visibility</div>
                 </div>
               </div>
@@ -300,7 +300,7 @@ export default function Logistics({ onOpenQuote }) {
               <div className="pt-2">
                 <button
                   onClick={() => onOpenQuote('Warehousing & Storage')}
-                  className="px-6 py-3 rounded-xl font-bold text-xs sm:text-sm bg-primary-600 hover:bg-primary-500 text-white transition-colors shadow-md cursor-pointer"
+                  className="px-6 py-3 rounded-xl font-extrabold text-xs sm:text-sm bg-accent-400 hover:bg-accent-300 text-navy-950 transition-colors shadow-md cursor-pointer"
                 >
                   Request Warehousing Rate Card
                 </button>

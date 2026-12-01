@@ -120,7 +120,7 @@ export default function SearchModal({ isOpen, onClose }) {
                   onClick={() => handleSelect(item.path)}
                   className="p-2.5 sm:p-3 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer flex items-start gap-3 group"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-primary-700 group-hover:text-white transition-colors">
+                  <div className="w-8 h-8 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-accent-400 group-hover:text-navy-950 transition-colors">
                     <IconComponent className="w-4 h-4" />
                   </div>
                   <div className="flex-1 min-w-0">

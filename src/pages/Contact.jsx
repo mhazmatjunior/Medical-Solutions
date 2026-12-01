@@ -47,15 +47,15 @@ export default function Contact() {
     <div className="space-y-16 sm:space-y-24 pb-16">
       
       {/* PAGE HERO */}
-      <section className="relative pt-8 pb-14 bg-gradient-to-b from-navy-950 via-slate-900 to-navy-950 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-dot-pattern opacity-10 pointer-events-none"></div>
+      <section className="relative pt-8 pb-14 bg-gradient-to-b from-navy-950 via-primary-950 to-navy-950 text-white overflow-hidden border-b-4 border-b-accent-400">
+        <div className="absolute inset-0 bg-dot-pattern opacity-15 pointer-events-none"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-500/20 text-primary-300 text-xs font-bold tracking-widest uppercase border border-primary-500/30">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-400/15 text-accent-300 text-xs font-extrabold tracking-widest uppercase border border-accent-400/40">
               <Truck className="w-3.5 h-3.5" />
               <span>AFRA NATIONAL OPERATIONS CONTACT</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
               Connect With Our Logistics & Operations Team
             </h1>
             <p className="text-slate-300 text-xs sm:text-base lg:text-lg leading-relaxed">
@@ -96,12 +96,12 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-primary-50/70 border border-primary-200/70 shadow-soft">
+              <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-accent-50 border border-accent-300 shadow-soft">
                 <Clock className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-primary-950 block font-semibold">24/7 Urgent Freight & Dispatch Hotline:</strong>
+                  <strong className="text-navy-950 block font-semibold">24/7 Urgent Freight & Dispatch Hotline:</strong>
                   <span className="text-primary-700 font-bold text-base">{companyDetails.emergencyHotline}</span>
-                  <span className="block text-xs text-primary-600 mt-0.5">Round-the-clock live vessel and flight telematics</span>
+                  <span className="block text-xs text-slate-600 mt-0.5">Round-the-clock live vessel and flight telematics</span>
                 </div>
               </div>
 
@@ -125,7 +125,7 @@ export default function Contact() {
                   <div className="text-slate-500 text-[11px] mt-0.5">ocean@afranational.com</div>
                 </div>
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/60">
-                  <div className="font-semibold text-slate-800 flex items-center gap-1.5"><Plane className="w-3.5 h-3.5 text-sky-600" /> Air Cargo</div>
+                  <div className="font-semibold text-slate-800 flex items-center gap-1.5"><Plane className="w-3.5 h-3.5 text-primary-500" /> Air Cargo</div>
                   <div className="text-slate-500 text-[11px] mt-0.5">air@afranational.com</div>
                 </div>
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/60">
@@ -259,7 +259,7 @@ export default function Contact() {
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full py-3.5 px-4 rounded-xl font-semibold text-sm text-white bg-primary-600 hover:bg-primary-700 transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 px-4 rounded-xl font-extrabold text-sm text-navy-950 bg-accent-400 hover:bg-accent-300 transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
                     Submit Freight Proposal Request

@@ -34,10 +34,10 @@ export default function Footer({ onOpenQuote }) {
   };
 
   return (
-    <footer className="bg-navy-950 text-slate-300 relative border-t border-navy-800/80 pt-12 sm:pt-16 pb-24 sm:pb-12 overflow-hidden">
+    <footer className="bg-navy-950 text-slate-300 relative border-t-4 border-t-accent-400 pt-12 sm:pt-16 pb-24 sm:pb-12 overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary-600/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-0 left-10 w-80 h-80 bg-accent-600/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-0 left-10 w-80 h-80 bg-accent-400/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-12 border-b border-navy-800">
@@ -45,8 +45,8 @@ export default function Footer({ onOpenQuote }) {
           {/* Col 1: Brand & Logistics Overview */}
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-600 to-accent-600 flex items-center justify-center text-white shadow-md">
-                <Truck className="w-5 h-5 text-white" />
+              <div className="w-10 h-10 rounded-xl bg-accent-400 flex items-center justify-center text-primary-700 shadow-md">
+                <Truck className="w-5 h-5 text-primary-700 stroke-[2.25]" />
               </div>
               <span className="font-display font-extrabold text-2xl tracking-tight text-white">
                 Afra National <span className="text-primary-400">Co.</span>
@@ -59,15 +59,15 @@ export default function Footer({ onOpenQuote }) {
 
             <div className="pt-2 space-y-2 text-xs text-slate-300">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-accent-500 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-accent-400 shrink-0" />
                 <span>Licensed Customs Brokerage & Border Clearance</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-accent-500 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-accent-400 shrink-0" />
                 <span>ISO 9001:2015 Quality Management Systems</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-accent-500 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-accent-400 shrink-0" />
                 <span>IATA Cargo Agent & FIATA Compliant Standards</span>
               </div>
             </div>
@@ -78,7 +78,7 @@ export default function Footer({ onOpenQuote }) {
                 Trade & Freight Route Insights
               </span>
               {subscribed ? (
-                <div className="flex items-center gap-2 text-accent-500 text-xs font-medium bg-sky-950/40 border border-sky-800/50 p-2.5 rounded-xl">
+                <div className="flex items-center gap-2 text-accent-400 text-xs font-medium bg-primary-950/60 border border-primary-800/60 p-2.5 rounded-xl">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Subscribed! You will receive our monthly global trade and tariff briefings.</span>
                 </div>
@@ -90,12 +90,12 @@ export default function Footer({ onOpenQuote }) {
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
                     placeholder="Enter corporate email..."
-                    className="bg-navy-900 border border-navy-700/80 rounded-xl px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500 w-full"
+                    className="bg-navy-900 border border-navy-800 rounded-xl px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500 w-full"
                   />
                   <button
                     type="submit"
                     aria-label="Subscribe"
-                    className="bg-primary-600 hover:bg-primary-500 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 transition-colors cursor-pointer"
+                    className="bg-primary-500 hover:bg-primary-400 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 transition-colors cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
                   </button>
@@ -107,7 +107,7 @@ export default function Footer({ onOpenQuote }) {
           {/* Col 2: Core Freight Services */}
           <div className="space-y-4">
             <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-              <Truck className="w-3.5 h-3.5 text-primary-400" /> Freight Services
+              <Truck className="w-3.5 h-3.5 text-accent-400" /> Freight Services
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
               <li><Link to="/logistics" className="hover:text-white transition-colors">Ocean Freight (FCL & LCL)</Link></li>
@@ -122,7 +122,7 @@ export default function Footer({ onOpenQuote }) {
           {/* Col 3: Capabilities & Trade Corridors */}
           <div className="space-y-4">
             <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-              <Compass className="w-3.5 h-3.5 text-primary-400" /> Capabilities & Tools
+              <Compass className="w-3.5 h-3.5 text-accent-400" /> Capabilities & Tools
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
               <li><a href="/#route-calculator" className="hover:text-white transition-colors">Route & Transit Calculator</a></li>
@@ -153,14 +153,14 @@ export default function Footer({ onOpenQuote }) {
                 <span>{companyDetails.email}</span>
               </div>
               <div className="p-3 rounded-xl bg-navy-900 border border-navy-800 space-y-1">
-                <span className="text-[11px] font-semibold text-primary-300 block">24/7 Urgent Dispatch Hotline:</span>
+                <span className="text-[11px] font-semibold text-accent-400 block">24/7 Urgent Dispatch Hotline:</span>
                 <span className="text-sm font-bold text-white block">{companyDetails.emergencyHotline}</span>
               </div>
             </div>
 
             <button
               onClick={() => onOpenQuote('Comprehensive Logistics')}
-              className="w-full mt-2 py-2.5 px-4 rounded-xl text-xs font-semibold bg-primary-600 hover:bg-primary-500 text-white transition-colors text-center cursor-pointer"
+              className="w-full mt-2 py-2.5 px-4 rounded-xl text-xs font-extrabold bg-accent-400 hover:bg-accent-300 text-navy-950 transition-colors text-center cursor-pointer shadow-sm"
             >
               Request Commercial Freight Quote
             </button>
