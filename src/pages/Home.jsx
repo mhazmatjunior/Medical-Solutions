@@ -101,14 +101,14 @@ export default function Home({ onOpenQuote }) {
               currentSlide === idx ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
             }`}
           >
-            {/* Background Image with dark corporate gradient overlay */}
+            {/* Background Image with light left-side readability gradient */}
             <img
               src={slide.bgImage}
               alt={slide.title}
-              className="w-full h-full object-cover object-center scale-105 transform animate-fadeSlide"
+              className="w-full h-full object-cover object-center scale-105 transform animate-fadeSlide brightness-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/80 to-navy-900/40"></div>
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-navy-950/65 via-navy-950/25 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/35 via-transparent to-transparent"></div>
 
             {/* Slide Content */}
             <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center relative z-20">
